@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>法律法规知识点总结</title>
+  <style>
+    :root {
+      --paper: #fffaf0;
+      --paper-2: #fff3dc;
+      --ink: #1c1712;
+      --muted: #6e5b4b;
+      --line: rgba(53, 34, 18, 0.14);
+      --red: #ff6668;
+      --red-soft: #ffe0e1;
+      --orange: #ff9a56;
+      --orange-soft: #ffe9d9;
+      --green: #75caa7;
+      --green-soft: #def6ec;
+      --blue: #5dbde7;
+      --blue-soft: #dff4ff;
+      --purple: #d971df;
+      --purple-soft: #f8defa;
+      --yellow: #ffcf4d;
+      --yellow-soft: #fff4bf;
+      --shadow: 0 14px 34px rgba(94, 61, 25, 0.12);
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18px 18px, rgba(255, 207, 77, 0.18) 0 2px, transparent 3px),
+        linear-gradient(180deg, #fffdf7 0%, var(--paper) 38%, #fff7e8 100%);
+      background-size: 34px 34px, auto;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 48px; }
+    .poster {
+      background: rgba(255, 253, 247, 0.94);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      outline: 2px solid rgba(28, 23, 18, 0.1);
+      outline-offset: -8px;
+      overflow: hidden;
+    }
+    .hero {
+      padding: 30px 34px 24px;
+      background:
+        linear-gradient(90deg, rgba(255, 207, 77, 0.4), rgba(255, 154, 86, 0.22) 44%, rgba(117, 202, 167, 0.2)),
+        var(--paper-2);
+      border-bottom: 3px dashed rgba(28, 23, 18, 0.18);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      padding: 5px 10px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.72);
+      color: #8a431a;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    h1 { margin: 0; font-size: 48px; line-height: 1.05; font-weight: 900; text-wrap: balance; }
+    h1, .hero-note, .section-head p, .module, .stat, td, th { overflow-wrap: anywhere; }
+    h1 span { color: #ff7b33; text-shadow: 2px 2px 0 rgba(28, 23, 18, 0.14); }
+    .hero-note { max-width: 820px; margin: 14px 0 0; color: var(--muted); font-size: 17px; font-weight: 700; }
+    .quick-nav { display: flex; flex-wrap: wrap; gap: 9px; padding: 18px 34px 4px; background: #fffdf7; }
+    .quick-nav a, .link-button {
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(94, 61, 25, 0.08);
+      font-weight: 800;
+      color: #594334;
+    }
+    .section { padding: 26px 34px; border-top: 2px dashed rgba(28, 23, 18, 0.16); }
+    .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+    h2 { margin: 0; font-size: 27px; line-height: 1.2; font-weight: 900; text-wrap: balance; }
+    .section-head p { margin: 0; color: var(--muted); font-weight: 700; }
+    .scoreboard { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .stat { padding: 13px; border-radius: var(--radius); background: #fff; box-shadow: 0 5px 14px rgba(94, 61, 25, 0.08); }
+    .stat b { display: block; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+    .stat span { display: block; margin-top: 4px; color: var(--muted); font-weight: 800; }
+    .grid { display: grid; gap: 14px; }
+    .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .module { background: #fff; border-radius: var(--radius); box-shadow: 0 8px 20px rgba(94, 61, 25, 0.1); overflow: hidden; min-width: 0; }
+    .module header { display: flex; align-items: center; gap: 9px; min-height: 50px; padding: 10px 14px; font-weight: 900; font-size: 18px; }
+    .module .body { padding: 14px; }
+    .module p, .module ul { margin: 0; }
+    .module ul { padding-left: 1.1em; }
+    .module li + li { margin-top: 7px; }
+    .module:nth-child(6n+1) header { background: var(--red); }
+    .module:nth-child(6n+2) header { background: var(--orange); }
+    .module:nth-child(6n+3) header { background: var(--green); }
+    .module:nth-child(6n+4) header { background: var(--yellow); }
+    .module:nth-child(6n+5) header { background: var(--purple); }
+    .module:nth-child(6n+6) header { background: var(--blue); }
+    .module:nth-child(6n+1) { background: var(--red-soft); }
+    .module:nth-child(6n+2) { background: var(--orange-soft); }
+    .module:nth-child(6n+3) { background: var(--green-soft); }
+    .module:nth-child(6n+4) { background: var(--yellow-soft); }
+    .module:nth-child(6n+5) { background: var(--purple-soft); }
+    .module:nth-child(6n+6) { background: var(--blue-soft); }
+    .table-wrap { overflow-x: auto; border-radius: var(--radius); box-shadow: 0 8px 20px rgba(94, 61, 25, 0.1); background: #fff; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; background: #fff; }
+    th, td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th { background: #fff0cf; font-size: 15px; font-weight: 900; }
+    td { color: #3c3028; font-weight: 650; }
+    tr:last-child td { border-bottom: 0; }
+    .footer-note { display: flex; justify-content: space-between; gap: 18px; padding: 18px 34px 26px; border-top: 2px dashed rgba(28, 23, 18, 0.16); color: var(--muted); font-weight: 800; }
+    @media (max-width: 900px) {
+      .scoreboard, .cols-3 { grid-template-columns: 1fr; }
+      h1 { font-size: 34px; }
+      .hero, .section, .quick-nav, .footer-note { padding-left: 22px; padding-right: 22px; }
+    }
+    @media (max-width: 520px) {
+      body { overflow-x: hidden; }
+      .page { width: 100%; margin: 0; padding: 10px 8px 42px; }
+      .poster, .hero, .section, .quick-nav, .footer-note { max-width: 100%; }
+      .poster { outline-offset: -5px; }
+      .hero, .section, .quick-nav, .footer-note { padding-left: 14px; padding-right: 14px; }
+      h1 { font-size: 30px; line-height: 1.12; }
+      h1 span { display: block; }
+      .hero-note, .section-head p, .module li, .module p, .stat span, td, th, .quick-nav a, .link-button { word-break: break-all; overflow-wrap: anywhere; }
+      .quick-nav { gap: 8px; }
+      .quick-nav a, .link-button { max-width: 100%; min-height: 38px; padding: 6px 10px; white-space: normal; flex: 0 1 auto; }
+      .table-wrap { max-width: 100%; }
+      table { min-width: 640px; }
+      .footer-note { display: block; }
+      .footer-note .link-button { margin-top: 10px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .page { width: 100%; padding: 0; }
+      .poster, .module, .stat, .table-wrap { box-shadow: none; }
+      .quick-nav { display: none; }
+    }
+    </style>
+</head>
+<body>
+  <main class="page">
+    <article class="poster">
+      <section class="hero">
+        <p class="eyebrow">软考知识导图 · HTML 总结</p>
+        <h1>法律法规 <span>知识点总结</span></h1>
+        <p class="hero-note">按知识产权特征、职务作品、保护对象和保护期限整理，重点保留期限数字与是否需要申请。</p>
+      </section>
+      <nav class="quick-nav" aria-label="页面导航">
+        <a href="../index.html">全部页面</a>
+        <a href="#section-1">知识产权特征</a>
+<a href="#section-2">职务作品</a>
+<a href="#section-3">保护对象</a>
+<a href="#section-4">保护期限</a>
+        <a href="#table">对照表</a>
+        <a href="#extra-table-1">保护对象速查</a>
+<a href="#extra-table-2">保护期限速查</a>
+      </nav>
+      <section class="section">
+        <div class="section-head">
+          <h2>一眼看全局</h2>
+          <p>从思维导图抽取出的核心结构，不再依赖原始 PNG。</p>
+        </div>
+        <div class="scoreboard"><div class="stat"><b>4</b><span>知识产权特征</span></div>
+<div class="stat"><b>5</b><span>保护对象</span></div>
+<div class="stat"><b>8</b><span>保护期限</span></div>
+<div class="stat"><b>3</b><span>需申请对象</span></div></div>
+      </section>
+      <section class="section">
+        <div class="section-head">
+          <h2>核心概念卡片</h2>
+          <p>按导图主分支整理成可扫描的复习块。</p>
+        </div>
+        <div class="grid cols-3">
+          
+      <article class="module" id="section-1">
+        <header><span>1</span><strong>知识产权特征</strong></header>
+        <div class="body">
+          <p><b>知识产权具有无形性、专有性、地域性和时间性。</b></p>
+          <ul><li>无形性：保护智力成果而非实体物。</li>
+<li>专有性：权利人享有排他权。</li>
+<li>地域性：权利受地域范围限制。</li>
+<li>时间性：多数权利只在一定期限内受保护。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-2">
+        <header><span>2</span><strong>职务作品</strong></header>
+        <div class="body">
+          <p><b>一般作品、软件、专利通常归属于单位，署名权除外。</b></p>
+          <ul><li>职务作品与单位任务或主要利用单位物质技术条件相关。</li>
+<li>一般作品、软件、专利都归属于单位。</li>
+<li>署名权通常除外。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-3">
+        <header><span>3</span><strong>保护对象</strong></header>
+        <div class="body">
+          <p><b>不同法律保护不同对象，天然保护和申请保护要分清。</b></p>
+          <ul><li>著作权法：文字作品、音乐、美术；无需申请，天然保护。</li>
+<li>软著全法 / 计算机软件保护条例：软件作品；无需申请，天然保护。</li>
+<li>专利法：发明创造；需申请，从申请日开始生效。</li>
+<li>商标法：商标；需申请，核准之日起保护。</li>
+<li>反不正当竞争法：市场秩序、经营者合法权益。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-4">
+        <header><span>4</span><strong>保护期限</strong></header>
+        <div class="body">
+          <p><b>期限题可直接按对象匹配。</b></p>
+          <ul><li>公民作品署名、修改、作品完整权：无限制。</li>
+<li>公民作品发表、适用、获得报酬权：死后 50 年。</li>
+<li>单位作品：发表后 50 年。</li>
+<li>公民软件作品署名、修改：无限制。</li>
+<li>公民软件作品其他权利：死后 50 年。</li>
+<li>注册商标：10 年。</li>
+<li>发明专利：20 年。</li>
+<li>实用新型：10 年。</li>
+<li>外观设计专利权：15 年。</li>
+<li>商业秘密：不确定，公开后可用。</li></ul>
+        </div>
+      </article>
+        </div>
+      </section>
+      <section class="section" id="table">
+        <div class="section-head">
+          <h2>考点对照表</h2>
+          <p>把细节点压成“概念 - 关键词 - 记忆点”。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>高频考点</th><th>关键词</th><th>记忆点</th></tr></thead>
+            <tbody><tr><td>知识产权特征</td><td>无形、专有、地域、时间</td><td>四性</td></tr>
+<tr><td>职务作品</td><td>单位归属，署名权除外</td><td>归属题高频</td></tr>
+<tr><td>著作权 / 软著</td><td>无需申请，天然保护</td><td>完成即保护</td></tr>
+<tr><td>专利 / 商标</td><td>需要申请</td><td>专利看申请日，商标看核准日</td></tr>
+<tr><td>保护期限</td><td>50、20、15、10、无限制</td><td>按对象配数字</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      
+      <section class="section" id="extra-table-1">
+        <div class="section-head">
+          <h2>保护对象速查</h2>
+          <p>先判断对象属于哪类法律，再判断是否需要申请。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>法律</th><th>保护对象</th><th>是否申请</th></tr></thead>
+            <tbody><tr><td>著作权法</td><td>文字、音乐、美术作品</td><td>无需申请</td></tr>
+<tr><td>计算机软件保护条例</td><td>软件作品</td><td>无需申请</td></tr>
+<tr><td>专利法</td><td>发明创造</td><td>需要申请</td></tr>
+<tr><td>商标法</td><td>商标</td><td>需要申请</td></tr>
+<tr><td>反不正当竞争法</td><td>市场秩序、合法权益</td><td>视具体行为</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section" id="extra-table-2">
+        <div class="section-head">
+          <h2>保护期限速查</h2>
+          <p>期限题最适合直接表格背诵。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>对象 / 权利</th><th>期限</th><th>备注</th></tr></thead>
+            <tbody><tr><td>公民作品署名、修改、完整权</td><td>无限制</td><td>人格权性质</td></tr>
+<tr><td>公民作品发表、适用、获酬</td><td>死后 50 年</td><td>财产权方向</td></tr>
+<tr><td>单位作品</td><td>发表后 50 年</td><td>单位主体</td></tr>
+<tr><td>公民软件署名、修改</td><td>无限制</td><td>人格权方向</td></tr>
+<tr><td>公民软件其他权利</td><td>死后 50 年</td><td>财产权方向</td></tr>
+<tr><td>注册商标</td><td>10 年</td><td>可续展</td></tr>
+<tr><td>发明专利</td><td>20 年</td><td>专利法</td></tr>
+<tr><td>实用新型</td><td>10 年</td><td>专利法</td></tr>
+<tr><td>外观设计专利</td><td>15 年</td><td>专利法</td></tr>
+<tr><td>商业秘密</td><td>不确定</td><td>公开后可用</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <footer class="footer-note">
+        <span>来源：法律法规 思维导图知识点抽取</span>
+        <a class="link-button" href="../index.html">返回全部页面</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

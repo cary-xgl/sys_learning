@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>操作系统知识点总结</title>
+  <style>
+    :root {
+      --paper: #fffaf0;
+      --paper-2: #fff3dc;
+      --ink: #1c1712;
+      --muted: #6e5b4b;
+      --line: rgba(53, 34, 18, 0.14);
+      --red: #ff6668;
+      --red-soft: #ffe0e1;
+      --orange: #ff9a56;
+      --orange-soft: #ffe9d9;
+      --green: #75caa7;
+      --green-soft: #def6ec;
+      --blue: #5dbde7;
+      --blue-soft: #dff4ff;
+      --purple: #d971df;
+      --purple-soft: #f8defa;
+      --yellow: #ffcf4d;
+      --yellow-soft: #fff4bf;
+      --shadow: 0 14px 34px rgba(94, 61, 25, 0.12);
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18px 18px, rgba(255, 207, 77, 0.18) 0 2px, transparent 3px),
+        linear-gradient(180deg, #fffdf7 0%, var(--paper) 38%, #fff7e8 100%);
+      background-size: 34px 34px, auto;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 48px; }
+    .poster {
+      background: rgba(255, 253, 247, 0.94);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      outline: 2px solid rgba(28, 23, 18, 0.1);
+      outline-offset: -8px;
+      overflow: hidden;
+    }
+    .hero {
+      padding: 30px 34px 24px;
+      background:
+        linear-gradient(90deg, rgba(255, 207, 77, 0.4), rgba(255, 154, 86, 0.22) 44%, rgba(117, 202, 167, 0.2)),
+        var(--paper-2);
+      border-bottom: 3px dashed rgba(28, 23, 18, 0.18);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      padding: 5px 10px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.72);
+      color: #8a431a;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    h1 { margin: 0; font-size: 48px; line-height: 1.05; font-weight: 900; text-wrap: balance; }
+    h1, .hero-note, .section-head p, .module, .stat, td, th { overflow-wrap: anywhere; }
+    h1 span { color: #ff7b33; text-shadow: 2px 2px 0 rgba(28, 23, 18, 0.14); }
+    .hero-note { max-width: 820px; margin: 14px 0 0; color: var(--muted); font-size: 17px; font-weight: 700; }
+    .quick-nav { display: flex; flex-wrap: wrap; gap: 9px; padding: 18px 34px 4px; background: #fffdf7; }
+    .quick-nav a, .link-button {
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(94, 61, 25, 0.08);
+      font-weight: 800;
+      color: #594334;
+    }
+    .section { padding: 26px 34px; border-top: 2px dashed rgba(28, 23, 18, 0.16); }
+    .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+    h2 { margin: 0; font-size: 27px; line-height: 1.2; font-weight: 900; text-wrap: balance; }
+    .section-head p { margin: 0; color: var(--muted); font-weight: 700; }
+    .scoreboard { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .stat { padding: 13px; border-radius: var(--radius); background: #fff; box-shadow: 0 5px 14px rgba(94, 61, 25, 0.08); }
+    .stat b { display: block; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+    .stat span { display: block; margin-top: 4px; color: var(--muted); font-weight: 800; }
+    .grid { display: grid; gap: 14px; }
+    .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .module { background: #fff; border-radius: var(--radius); box-shadow: 0 8px 20px rgba(94, 61, 25, 0.1); overflow: hidden; min-width: 0; }
+    .module header { display: flex; align-items: center; gap: 9px; min-height: 50px; padding: 10px 14px; font-weight: 900; font-size: 18px; }
+    .module .body { padding: 14px; }
+    .module p, .module ul { margin: 0; }
+    .module ul { padding-left: 1.1em; }
+    .module li + li { margin-top: 7px; }
+    .module:nth-child(6n+1) header { background: var(--red); }
+    .module:nth-child(6n+2) header { background: var(--orange); }
+    .module:nth-child(6n+3) header { background: var(--green); }
+    .module:nth-child(6n+4) header { background: var(--yellow); }
+    .module:nth-child(6n+5) header { background: var(--purple); }
+    .module:nth-child(6n+6) header { background: var(--blue); }
+    .module:nth-child(6n+1) { background: var(--red-soft); }
+    .module:nth-child(6n+2) { background: var(--orange-soft); }
+    .module:nth-child(6n+3) { background: var(--green-soft); }
+    .module:nth-child(6n+4) { background: var(--yellow-soft); }
+    .module:nth-child(6n+5) { background: var(--purple-soft); }
+    .module:nth-child(6n+6) { background: var(--blue-soft); }
+    .table-wrap { overflow-x: auto; border-radius: var(--radius); box-shadow: 0 8px 20px rgba(94, 61, 25, 0.1); background: #fff; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; background: #fff; }
+    th, td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th { background: #fff0cf; font-size: 15px; font-weight: 900; }
+    td { color: #3c3028; font-weight: 650; }
+    tr:last-child td { border-bottom: 0; }
+    .footer-note { display: flex; justify-content: space-between; gap: 18px; padding: 18px 34px 26px; border-top: 2px dashed rgba(28, 23, 18, 0.16); color: var(--muted); font-weight: 800; }
+    @media (max-width: 900px) {
+      .scoreboard, .cols-3 { grid-template-columns: 1fr; }
+      h1 { font-size: 34px; }
+      .hero, .section, .quick-nav, .footer-note { padding-left: 22px; padding-right: 22px; }
+    }
+    @media (max-width: 520px) {
+      body { overflow-x: hidden; }
+      .page { width: 100%; margin: 0; padding: 10px 8px 42px; }
+      .poster, .hero, .section, .quick-nav, .footer-note { max-width: 100%; }
+      .poster { outline-offset: -5px; }
+      .hero, .section, .quick-nav, .footer-note { padding-left: 14px; padding-right: 14px; }
+      h1 { font-size: 30px; line-height: 1.12; }
+      h1 span { display: block; }
+      .hero-note, .section-head p, .module li, .module p, .stat span, td, th, .quick-nav a, .link-button { word-break: break-all; overflow-wrap: anywhere; }
+      .quick-nav { gap: 8px; }
+      .quick-nav a, .link-button { max-width: 100%; min-height: 38px; padding: 6px 10px; white-space: normal; flex: 0 1 auto; }
+      .table-wrap { max-width: 100%; }
+      table { min-width: 640px; }
+      .footer-note { display: block; }
+      .footer-note .link-button { margin-top: 10px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .page { width: 100%; padding: 0; }
+      .poster, .module, .stat, .table-wrap { box-shadow: none; }
+      .quick-nav { display: none; }
+    }
+    </style>
+</head>
+<body>
+  <main class="page">
+    <article class="poster">
+      <section class="hero">
+        <p class="eyebrow">软考知识导图 · HTML 总结</p>
+        <h1>操作系统 <span>知识点总结</span></h1>
+        <p class="hero-note">围绕进程管理、内存管理和文件系统三条主线展开，保留导图中的状态、死锁条件、地址转换和文件索引细节。</p>
+      </section>
+      <nav class="quick-nav" aria-label="页面导航">
+        <a href="../index.html">全部页面</a>
+        <a href="#section-1">进程管理</a>
+<a href="#section-2">内存管理</a>
+<a href="#section-3">文件系统</a>
+        <a href="#table">对照表</a>
+        <a href="#extra-table-1">进程与死锁速查</a>
+<a href="#extra-table-2">内存管理对照</a>
+<a href="#extra-table-3">文件系统速查</a>
+      </nav>
+      <section class="section">
+        <div class="section-head">
+          <h2>一眼看全局</h2>
+          <p>从思维导图抽取出的核心结构，不再依赖原始 PNG。</p>
+        </div>
+        <div class="scoreboard"><div class="stat"><b>3</b><span>核心专题</span></div>
+<div class="stat"><b>5</b><span>进程状态</span></div>
+<div class="stat"><b>4</b><span>死锁条件</span></div>
+<div class="stat"><b>2</b><span>文件索引</span></div></div>
+      </section>
+      <section class="section">
+        <div class="section-head">
+          <h2>核心概念卡片</h2>
+          <p>按导图主分支整理成可扫描的复习块。</p>
+        </div>
+        <div class="grid cols-3">
+          
+      <article class="module" id="section-1">
+        <header><span>1</span><strong>进程管理</strong></header>
+        <div class="body">
+          <p><b>进程是操作系统操作和调度的基本单位。</b></p>
+          <ul><li>状态：新建、就绪、运行、阻塞、终止。</li>
+<li>死锁必要条件：互斥条件、不剥夺条件、请求与保持、环路。</li>
+<li>死锁破除：破坏任意一个必要条件即可解除或避免死锁。</li>
+<li>进程管理考点常与调度、同步互斥和资源分配结合。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-2">
+        <header><span>2</span><strong>内存管理</strong></header>
+        <div class="body">
+          <p><b>内存管理负责程序逻辑地址到物理地址的转换。</b></p>
+          <ul><li>内存映射：程序逻辑地址到物理地址的转换。</li>
+<li>页式管理：页表转换虚拟地址与物理地址。</li>
+<li>页式逻辑地址：页号 + 页内地址。</li>
+<li>段式管理：段表转换。</li>
+<li>段式逻辑地址：段号 + 段内地址。</li>
+<li>虚拟内存：实际只装入部分程序进入内存，用置换算法如 LRU 控制。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-3">
+        <header><span>3</span><strong>文件系统</strong></header>
+        <div class="body">
+          <p><b>文件系统负责文件定位和磁盘空间区管理。</b></p>
+          <ul><li>文件索引：直接索引、间接索引。</li>
+<li>磁盘空间区管理：空闲文件目录、空闲块链、位示图 Bitmap。</li>
+<li>文件系统题常把文件定位方式和空闲空间管理方式放在一起考。</li></ul>
+        </div>
+      </article>
+        </div>
+      </section>
+      <section class="section" id="table">
+        <div class="section-head">
+          <h2>考点对照表</h2>
+          <p>把细节点压成“概念 - 关键词 - 记忆点”。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>高频考点</th><th>关键词</th><th>记忆点</th></tr></thead>
+            <tbody><tr><td>进程状态</td><td>新建、就绪、运行、阻塞、终止</td><td>调度状态迁移</td></tr>
+<tr><td>死锁条件</td><td>互斥、不剥夺、请求保持、环路</td><td>四条件缺一不可</td></tr>
+<tr><td>页式管理</td><td>页号 + 页内地址</td><td>页表地址转换</td></tr>
+<tr><td>段式管理</td><td>段号 + 段内地址</td><td>段表地址转换</td></tr>
+<tr><td>文件系统</td><td>直接/间接索引、Bitmap</td><td>定位文件与管理空闲区</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      
+      <section class="section" id="extra-table-1">
+        <div class="section-head">
+          <h2>进程与死锁速查</h2>
+          <p>操作系统小图里进程管理重点集中在状态和死锁。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>考点</th><th>内容</th><th>提示</th></tr></thead>
+            <tbody><tr><td>进程状态</td><td>新建、就绪、运行、阻塞、终止</td><td>状态迁移题常考</td></tr>
+<tr><td>互斥条件</td><td>资源不能同时共享</td><td>死锁必要条件</td></tr>
+<tr><td>不剥夺条件</td><td>资源不能被强制剥夺</td><td>死锁必要条件</td></tr>
+<tr><td>请求与保持</td><td>持有资源时继续请求资源</td><td>死锁必要条件</td></tr>
+<tr><td>环路</td><td>进程资源形成环形等待</td><td>破坏即可破死锁</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section" id="extra-table-2">
+        <div class="section-head">
+          <h2>内存管理对照</h2>
+          <p>页式和段式最容易混淆，直接按地址结构区分。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>方式</th><th>地址结构</th><th>转换依据</th></tr></thead>
+            <tbody><tr><td>页式管理</td><td>页号 + 页内地址</td><td>页表</td></tr>
+<tr><td>段式管理</td><td>段号 + 段内地址</td><td>段表</td></tr>
+<tr><td>虚拟内存</td><td>部分程序装入内存</td><td>置换算法，如 LRU</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section" id="extra-table-3">
+        <div class="section-head">
+          <h2>文件系统速查</h2>
+          <p>文件系统题常围绕索引和空闲空间管理。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>类别</th><th>方法</th><th>作用</th></tr></thead>
+            <tbody><tr><td>文件索引</td><td>直接索引</td><td>直接定位数据块</td></tr>
+<tr><td>文件索引</td><td>间接索引</td><td>通过索引块间接定位</td></tr>
+<tr><td>空闲区管理</td><td>空闲文件目录</td><td>记录空闲区域</td></tr>
+<tr><td>空闲区管理</td><td>空闲块链</td><td>链式组织空闲块</td></tr>
+<tr><td>空闲区管理</td><td>位示图 Bitmap</td><td>位图标识空闲/占用</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <footer class="footer-note">
+        <span>来源：操作系统 思维导图知识点抽取</span>
+        <a class="link-button" href="../index.html">返回全部页面</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

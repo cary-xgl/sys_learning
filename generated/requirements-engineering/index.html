@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>需求工程知识点总结</title>
+  <style>
+    :root {
+      --paper: #fffaf0;
+      --paper-2: #fff3dc;
+      --ink: #1c1712;
+      --muted: #6e5b4b;
+      --line: rgba(53, 34, 18, 0.14);
+      --red: #ff6668;
+      --red-soft: #ffe0e1;
+      --orange: #ff9a56;
+      --orange-soft: #ffe9d9;
+      --green: #75caa7;
+      --green-soft: #def6ec;
+      --blue: #5dbde7;
+      --blue-soft: #dff4ff;
+      --purple: #d971df;
+      --purple-soft: #f8defa;
+      --yellow: #ffcf4d;
+      --yellow-soft: #fff4bf;
+      --shadow: 0 14px 34px rgba(94, 61, 25, 0.12);
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18px 18px, rgba(255, 207, 77, 0.18) 0 2px, transparent 3px),
+        linear-gradient(180deg, #fffdf7 0%, var(--paper) 38%, #fff7e8 100%);
+      background-size: 34px 34px, auto;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 48px; }
+    .poster {
+      background: rgba(255, 253, 247, 0.94);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      outline: 2px solid rgba(28, 23, 18, 0.1);
+      outline-offset: -8px;
+      overflow: hidden;
+    }
+    .hero {
+      padding: 30px 34px 24px;
+      background:
+        linear-gradient(90deg, rgba(255, 207, 77, 0.4), rgba(255, 154, 86, 0.22) 44%, rgba(117, 202, 167, 0.2)),
+        var(--paper-2);
+      border-bottom: 3px dashed rgba(28, 23, 18, 0.18);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      padding: 5px 10px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.72);
+      color: #8a431a;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    h1 { margin: 0; font-size: 48px; line-height: 1.05; font-weight: 900; text-wrap: balance; }
+    h1, .hero-note, .section-head p, .module, .stat, td, th { overflow-wrap: anywhere; }
+    h1 span { color: #ff7b33; text-shadow: 2px 2px 0 rgba(28, 23, 18, 0.14); }
+    .hero-note { max-width: 820px; margin: 14px 0 0; color: var(--muted); font-size: 17px; font-weight: 700; }
+    .quick-nav { display: flex; flex-wrap: wrap; gap: 9px; padding: 18px 34px 4px; background: #fffdf7; }
+    .quick-nav a, .link-button {
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(94, 61, 25, 0.08);
+      font-weight: 800;
+      color: #594334;
+    }
+    .section { padding: 26px 34px; border-top: 2px dashed rgba(28, 23, 18, 0.16); }
+    .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+    h2 { margin: 0; font-size: 27px; line-height: 1.2; font-weight: 900; text-wrap: balance; }
+    .section-head p { margin: 0; color: var(--muted); font-weight: 700; }
+    .scoreboard { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .stat { padding: 13px; border-radius: var(--radius); background: #fff; box-shadow: 0 5px 14px rgba(94, 61, 25, 0.08); }
+    .stat b { display: block; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+    .stat span { display: block; margin-top: 4px; color: var(--muted); font-weight: 800; }
+    .grid { display: grid; gap: 14px; }
+    .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .module { background: #fff; border-radius: var(--radius); box-shadow: 0 8px 20px rgba(94, 61, 25, 0.1); overflow: hidden; min-width: 0; }
+    .module header { display: flex; align-items: center; gap: 9px; min-height: 50px; padding: 10px 14px; font-weight: 900; font-size: 18px; }
+    .module .body { padding: 14px; }
+    .module p, .module ul { margin: 0; }
+    .module ul { padding-left: 1.1em; }
+    .module li + li { margin-top: 7px; }
+    .module:nth-child(6n+1) header { background: var(--red); }
+    .module:nth-child(6n+2) header { background: var(--orange); }
+    .module:nth-child(6n+3) header { background: var(--green); }
+    .module:nth-child(6n+4) header { background: var(--yellow); }
+    .module:nth-child(6n+5) header { background: var(--purple); }
+    .module:nth-child(6n+6) header { background: var(--blue); }
+    .module:nth-child(6n+1) { background: var(--red-soft); }
+    .module:nth-child(6n+2) { background: var(--orange-soft); }
+    .module:nth-child(6n+3) { background: var(--green-soft); }
+    .module:nth-child(6n+4) { background: var(--yellow-soft); }
+    .module:nth-child(6n+5) { background: var(--purple-soft); }
+    .module:nth-child(6n+6) { background: var(--blue-soft); }
+    .table-wrap { overflow-x: auto; border-radius: var(--radius); box-shadow: 0 8px 20px rgba(94, 61, 25, 0.1); background: #fff; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; background: #fff; }
+    th, td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th { background: #fff0cf; font-size: 15px; font-weight: 900; }
+    td { color: #3c3028; font-weight: 650; }
+    tr:last-child td { border-bottom: 0; }
+    .footer-note { display: flex; justify-content: space-between; gap: 18px; padding: 18px 34px 26px; border-top: 2px dashed rgba(28, 23, 18, 0.16); color: var(--muted); font-weight: 800; }
+    @media (max-width: 900px) {
+      .scoreboard, .cols-3 { grid-template-columns: 1fr; }
+      h1 { font-size: 34px; }
+      .hero, .section, .quick-nav, .footer-note { padding-left: 22px; padding-right: 22px; }
+    }
+    @media (max-width: 520px) {
+      body { overflow-x: hidden; }
+      .page { width: 100%; margin: 0; padding: 10px 8px 42px; }
+      .poster, .hero, .section, .quick-nav, .footer-note { max-width: 100%; }
+      .poster { outline-offset: -5px; }
+      .hero, .section, .quick-nav, .footer-note { padding-left: 14px; padding-right: 14px; }
+      h1 { font-size: 30px; line-height: 1.12; }
+      h1 span { display: block; }
+      .hero-note, .section-head p, .module li, .module p, .stat span, td, th, .quick-nav a, .link-button { word-break: break-all; overflow-wrap: anywhere; }
+      .quick-nav { gap: 8px; }
+      .quick-nav a, .link-button { max-width: 100%; min-height: 38px; padding: 6px 10px; white-space: normal; flex: 0 1 auto; }
+      .table-wrap { max-width: 100%; }
+      table { min-width: 640px; }
+      .footer-note { display: block; }
+      .footer-note .link-button { margin-top: 10px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .page { width: 100%; padding: 0; }
+      .poster, .module, .stat, .table-wrap { box-shadow: none; }
+      .quick-nav { display: none; }
+    }
+    </style>
+</head>
+<body>
+  <main class="page">
+    <article class="poster">
+      <section class="hero">
+        <p class="eyebrow">软考知识导图 · HTML 总结</p>
+        <h1>需求工程 <span>知识点总结</span></h1>
+        <p class="hero-note">围绕需求分析、结构化分析、面向对象建模、用例关系、UML 和需求管理完整整理。</p>
+      </section>
+      <nav class="quick-nav" aria-label="页面导航">
+        <a href="../index.html">全部页面</a>
+        <a href="#section-1">需求分析与结构化分析</a>
+<a href="#section-2">分析建模工具</a>
+<a href="#section-3">面向对象分析方法 / 建模</a>
+<a href="#section-4">用例模型</a>
+<a href="#section-5">类关系</a>
+<a href="#section-6">UML</a>
+<a href="#section-7">需求管理</a>
+        <a href="#table">对照表</a>
+        <a href="#extra-table-1">DFD 速查</a>
+<a href="#extra-table-2">用例关系速查</a>
+<a href="#extra-table-3">类关系速查</a>
+<a href="#extra-table-4">UML 图分类</a>
+      </nav>
+      <section class="section">
+        <div class="section-head">
+          <h2>一眼看全局</h2>
+          <p>从思维导图抽取出的核心结构，不再依赖原始 PNG。</p>
+        </div>
+        <div class="scoreboard"><div class="stat"><b>5</b><span>核心专题</span></div>
+<div class="stat"><b>4</b><span>DFD 元素</span></div>
+<div class="stat"><b>6</b><span>类关系</span></div>
+<div class="stat"><b>2</b><span>需求跟踪方向</span></div></div>
+      </section>
+      <section class="section">
+        <div class="section-head">
+          <h2>核心概念卡片</h2>
+          <p>按导图主分支整理成可扫描的复习块。</p>
+        </div>
+        <div class="grid cols-3">
+          
+      <article class="module" id="section-1">
+        <header><span>1</span><strong>需求分析与结构化分析</strong></header>
+        <div class="body">
+          <p><b>结构化分析 SA 常用 DFD 表达系统中的数据流动。</b></p>
+          <ul><li>数据流图 DFD：数据流、加工/数据处理、数据存储、外部实体。</li>
+<li>数据流来源或数据终点可以是外部实体。</li>
+<li>DFD 平衡原则：黑洞、奇迹、灰洞。</li>
+<li>数据存储通常既有读也有写的数据流。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-2">
+        <header><span>2</span><strong>分析建模工具</strong></header>
+        <div class="body">
+          <p><b>分析模型从功能、动态和对象三个角度描述系统。</b></p>
+          <ul><li>功能模型：从用户和业务角度说明系统要做什么，描述系统对外功能和处理过程，常用数据流图、用例图。</li>
+<li>动态模型：描述系统在时间维度上的行为变化，说明系统在什么时候、受到什么事件会触发什么行为，常用顺序图、状态图。</li>
+<li>对象模型：从结构角度定义系统有哪些对象、对象属性及关系，常用类图。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-3">
+        <header><span>3</span><strong>面向对象分析方法 / 建模</strong></header>
+        <div class="body">
+          <p><b>面向对象建模围绕参与者、用例和类关系展开。</b></p>
+          <ul><li>阶段：识别参与者、合并需求获得用例、细化用例描述、调整用例模型。</li>
+<li>识别参与者：参与者一定在系统之外，不属于系统。</li>
+<li>教育系统和 OA 系统互为参与者时，也可作为参与者。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-4">
+        <header><span>4</span><strong>用例模型</strong></header>
+        <div class="body">
+          <p><b>用例模型表达参与者与系统功能之间的关系。</b></p>
+          <ul><li>包含 include：多个用例抽象出来的公共行为，类似子接口，虚线 &lt;&lt;include&gt;&gt; 指向抽象用例。</li>
+<li>扩展 extend：基本用例扩展出来的辅助用例，虚线 &lt;&lt;extend&gt;&gt; 指向基本用例。</li>
+<li>泛化：抽象子类概念，实线指向父用例。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-5">
+        <header><span>5</span><strong>类关系</strong></header>
+        <div class="body">
+          <p><b>类关系用于表达类之间的结构语义。</b></p>
+          <ul><li>强弱：泛化、实现、组合、聚合、关联、依赖。</li>
+<li>泛化：父子类关系，空心三角实线，指向父类。</li>
+<li>实现：接口关系，空心三角虚线，指向接口。</li>
+<li>组合：部分与整体，部分属于一个整体，生命周期与整体相同。</li>
+<li>聚合：部分与整体，部分可属于多个整体。</li>
+<li>关联：两个事物之间存在明确关系，如学生与课程。</li>
+<li>依赖：临时关系，如手机不是人的属性，但人需要时才使用手机。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-6">
+        <header><span>6</span><strong>UML</strong></header>
+        <div class="body">
+          <p><b>UML 按结构图和行为图组织模型。</b></p>
+          <ul><li>结构组成：构造块、规则、公共机制。</li>
+<li>结构图：类图、对象图、包图、组合结构图、组件图、部署图、外廓图。</li>
+<li>行为图：用例图、顺序图、活动图、状态图、通信图。</li>
+<li>顺序图：关注消息传送顺序，常用于用例设计与分析。</li>
+<li>活动图：拆业务流程、分析控制流和数据流，用于业务建模、需求、类设计。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-7">
+        <header><span>7</span><strong>需求管理</strong></header>
+        <div class="body">
+          <p><b>需求管理用于控制变化、维护版本和保持可追溯。</b></p>
+          <ul><li>需求管理：变更控制、版本控制、需求跟踪、需求状态跟踪。</li>
+<li>需求跟踪：正向 / 反向，将单个需求和其他系统元素建立依赖和逻辑关系。</li></ul>
+        </div>
+      </article>
+        </div>
+      </section>
+      <section class="section" id="table">
+        <div class="section-head">
+          <h2>考点对照表</h2>
+          <p>把细节点压成“概念 - 关键词 - 记忆点”。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>高频考点</th><th>关键词</th><th>记忆点</th></tr></thead>
+            <tbody><tr><td>DFD</td><td>数据流、加工、数据存储、外部实体</td><td>结构化分析核心图</td></tr>
+<tr><td>DFD 平衡</td><td>黑洞、奇迹、灰洞</td><td>输入输出要合理</td></tr>
+<tr><td>用例关系</td><td>包含、扩展、泛化</td><td>箭头方向常考</td></tr>
+<tr><td>类关系</td><td>泛化、实现、组合、聚合、关联、依赖</td><td>强弱关系</td></tr>
+<tr><td>需求管理</td><td>变更、版本、跟踪、状态</td><td>可控可追溯</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      
+      <section class="section" id="extra-table-1">
+        <div class="section-head">
+          <h2>DFD 速查</h2>
+          <p>结构化分析题常围绕 DFD 元素和平衡原则。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>元素 / 原则</th><th>含义</th><th>提示</th></tr></thead>
+            <tbody><tr><td>数据流</td><td>数据移动路径</td><td>箭头表示</td></tr>
+<tr><td>加工</td><td>数据处理过程</td><td>动词性处理</td></tr>
+<tr><td>数据存储</td><td>保存数据的位置</td><td>通常既读又写</td></tr>
+<tr><td>外部实体</td><td>数据源或终点</td><td>系统外部</td></tr>
+<tr><td>黑洞</td><td>只有输入无输出</td><td>不合理</td></tr>
+<tr><td>奇迹</td><td>只有输出无输入</td><td>不合理</td></tr>
+<tr><td>灰洞</td><td>输入不足以产生输出</td><td>不合理</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section" id="extra-table-2">
+        <div class="section-head">
+          <h2>用例关系速查</h2>
+          <p>include / extend 的方向是高频易错点。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>关系</th><th>含义</th><th>箭头方向</th></tr></thead>
+            <tbody><tr><td>包含 include</td><td>抽取公共行为</td><td>指向被包含的抽象用例</td></tr>
+<tr><td>扩展 extend</td><td>辅助扩展基本用例</td><td>指向基本用例</td></tr>
+<tr><td>泛化</td><td>子用例继承父用例</td><td>指向父用例</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section" id="extra-table-3">
+        <div class="section-head">
+          <h2>类关系速查</h2>
+          <p>组合和聚合都表示整体-部分，但生命周期绑定程度不同。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>关系</th><th>图示/语义</th><th>记忆点</th></tr></thead>
+            <tbody><tr><td>泛化</td><td>空心三角实线</td><td>指向父类</td></tr>
+<tr><td>实现</td><td>空心三角虚线</td><td>指向接口</td></tr>
+<tr><td>组合</td><td>部分属于一个整体</td><td>生命周期相同</td></tr>
+<tr><td>聚合</td><td>部分可属于多个整体</td><td>弱整体关系</td></tr>
+<tr><td>关联</td><td>明确结构关系</td><td>学生与课程</td></tr>
+<tr><td>依赖</td><td>临时使用关系</td><td>需要时才发生</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section" id="extra-table-4">
+        <div class="section-head">
+          <h2>UML 图分类</h2>
+          <p>按结构图和行为图区分，先记大类再记具体图。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>类别</th><th>图</th><th>用途</th></tr></thead>
+            <tbody><tr><td>结构图</td><td>类图、对象图、包图、组合结构图、组件图、部署图、外廓图</td><td>描述静态结构</td></tr>
+<tr><td>行为图</td><td>用例图、顺序图、活动图、状态图、通信图</td><td>描述行为与交互</td></tr>
+<tr><td>顺序图</td><td>消息传送顺序</td><td>用例设计与分析</td></tr>
+<tr><td>活动图</td><td>控制流和数据流</td><td>业务建模、需求、类设计</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <footer class="footer-note">
+        <span>来源：需求工程 思维导图知识点抽取</span>
+        <a class="link-button" href="../index.html">返回全部页面</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

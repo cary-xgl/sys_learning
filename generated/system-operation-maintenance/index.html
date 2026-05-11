@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>系统运行维护知识点总结</title>
+  <style>
+    :root {
+      --paper: #fffaf0;
+      --paper-2: #fff3dc;
+      --ink: #1c1712;
+      --muted: #6e5b4b;
+      --line: rgba(53, 34, 18, 0.14);
+      --red: #ff6668;
+      --red-soft: #ffe0e1;
+      --orange: #ff9a56;
+      --orange-soft: #ffe9d9;
+      --green: #75caa7;
+      --green-soft: #def6ec;
+      --blue: #5dbde7;
+      --blue-soft: #dff4ff;
+      --purple: #d971df;
+      --purple-soft: #f8defa;
+      --yellow: #ffcf4d;
+      --yellow-soft: #fff4bf;
+      --shadow: 0 14px 34px rgba(94, 61, 25, 0.12);
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18px 18px, rgba(255, 207, 77, 0.18) 0 2px, transparent 3px),
+        linear-gradient(180deg, #fffdf7 0%, var(--paper) 38%, #fff7e8 100%);
+      background-size: 34px 34px, auto;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 48px; }
+    .poster {
+      background: rgba(255, 253, 247, 0.94);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      outline: 2px solid rgba(28, 23, 18, 0.1);
+      outline-offset: -8px;
+      overflow: hidden;
+    }
+    .hero {
+      padding: 30px 34px 24px;
+      background:
+        linear-gradient(90deg, rgba(255, 207, 77, 0.4), rgba(255, 154, 86, 0.22) 44%, rgba(117, 202, 167, 0.2)),
+        var(--paper-2);
+      border-bottom: 3px dashed rgba(28, 23, 18, 0.18);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      padding: 5px 10px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.72);
+      color: #8a431a;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    h1 { margin: 0; font-size: 48px; line-height: 1.05; font-weight: 900; text-wrap: balance; }
+    h1, .hero-note, .section-head p, .module, .stat, td, th { overflow-wrap: anywhere; }
+    h1 span { color: #ff7b33; text-shadow: 2px 2px 0 rgba(28, 23, 18, 0.14); }
+    .hero-note { max-width: 820px; margin: 14px 0 0; color: var(--muted); font-size: 17px; font-weight: 700; }
+    .quick-nav { display: flex; flex-wrap: wrap; gap: 9px; padding: 18px 34px 4px; background: #fffdf7; }
+    .quick-nav a, .link-button {
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(94, 61, 25, 0.08);
+      font-weight: 800;
+      color: #594334;
+    }
+    .section { padding: 26px 34px; border-top: 2px dashed rgba(28, 23, 18, 0.16); }
+    .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+    h2 { margin: 0; font-size: 27px; line-height: 1.2; font-weight: 900; text-wrap: balance; }
+    .section-head p { margin: 0; color: var(--muted); font-weight: 700; }
+    .scoreboard { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .stat { padding: 13px; border-radius: var(--radius); background: #fff; box-shadow: 0 5px 14px rgba(94, 61, 25, 0.08); }
+    .stat b { display: block; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+    .stat span { display: block; margin-top: 4px; color: var(--muted); font-weight: 800; }
+    .grid { display: grid; gap: 14px; }
+    .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .module { background: #fff; border-radius: var(--radius); box-shadow: 0 8px 20px rgba(94, 61, 25, 0.1); overflow: hidden; min-width: 0; }
+    .module header { display: flex; align-items: center; gap: 9px; min-height: 50px; padding: 10px 14px; font-weight: 900; font-size: 18px; }
+    .module .body { padding: 14px; }
+    .module p, .module ul { margin: 0; }
+    .module ul { padding-left: 1.1em; }
+    .module li + li { margin-top: 7px; }
+    .module:nth-child(6n+1) header { background: var(--red); }
+    .module:nth-child(6n+2) header { background: var(--orange); }
+    .module:nth-child(6n+3) header { background: var(--green); }
+    .module:nth-child(6n+4) header { background: var(--yellow); }
+    .module:nth-child(6n+5) header { background: var(--purple); }
+    .module:nth-child(6n+6) header { background: var(--blue); }
+    .module:nth-child(6n+1) { background: var(--red-soft); }
+    .module:nth-child(6n+2) { background: var(--orange-soft); }
+    .module:nth-child(6n+3) { background: var(--green-soft); }
+    .module:nth-child(6n+4) { background: var(--yellow-soft); }
+    .module:nth-child(6n+5) { background: var(--purple-soft); }
+    .module:nth-child(6n+6) { background: var(--blue-soft); }
+    .table-wrap { overflow-x: auto; border-radius: var(--radius); box-shadow: 0 8px 20px rgba(94, 61, 25, 0.1); background: #fff; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; background: #fff; }
+    th, td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th { background: #fff0cf; font-size: 15px; font-weight: 900; }
+    td { color: #3c3028; font-weight: 650; }
+    tr:last-child td { border-bottom: 0; }
+    .footer-note { display: flex; justify-content: space-between; gap: 18px; padding: 18px 34px 26px; border-top: 2px dashed rgba(28, 23, 18, 0.16); color: var(--muted); font-weight: 800; }
+    @media (max-width: 900px) {
+      .scoreboard, .cols-3 { grid-template-columns: 1fr; }
+      h1 { font-size: 34px; }
+      .hero, .section, .quick-nav, .footer-note { padding-left: 22px; padding-right: 22px; }
+    }
+    @media (max-width: 520px) {
+      body { overflow-x: hidden; }
+      .page { width: 100%; margin: 0; padding: 10px 8px 42px; }
+      .poster, .hero, .section, .quick-nav, .footer-note { max-width: 100%; }
+      .poster { outline-offset: -5px; }
+      .hero, .section, .quick-nav, .footer-note { padding-left: 14px; padding-right: 14px; }
+      h1 { font-size: 30px; line-height: 1.12; }
+      h1 span { display: block; }
+      .hero-note, .section-head p, .module li, .module p, .stat span, td, th, .quick-nav a, .link-button { word-break: break-all; overflow-wrap: anywhere; }
+      .quick-nav { gap: 8px; }
+      .quick-nav a, .link-button { max-width: 100%; min-height: 38px; padding: 6px 10px; white-space: normal; flex: 0 1 auto; }
+      .table-wrap { max-width: 100%; }
+      table { min-width: 640px; }
+      .footer-note { display: block; }
+      .footer-note .link-button { margin-top: 10px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .page { width: 100%; padding: 0; }
+      .poster, .module, .stat, .table-wrap { box-shadow: none; }
+      .quick-nav { display: none; }
+    }
+    </style>
+</head>
+<body>
+  <main class="page">
+    <article class="poster">
+      <section class="hero">
+        <p class="eyebrow">软考知识导图 · HTML 总结</p>
+        <h1>系统运行维护 <span>知识点总结</span></h1>
+        <p class="hero-note">把技术指标、维护类型、运行管理、旧系统转换、遗留系统四象限和故障管理完整转成速查结构。</p>
+      </section>
+      <nav class="quick-nav" aria-label="页面导航">
+        <a href="../index.html">全部页面</a>
+        <a href="#section-1">技术指标</a>
+<a href="#section-2">系统软件维护</a>
+<a href="#section-3">系统运行管理</a>
+<a href="#section-4">新旧系统转换</a>
+<a href="#section-5">遗留系统</a>
+<a href="#section-6">故障管理</a>
+        <a href="#table">对照表</a>
+        <a href="#extra-table-1">运维指标速查</a>
+<a href="#extra-table-2">维护类型对照</a>
+<a href="#extra-table-3">遗留系统四象限</a>
+      </nav>
+      <section class="section">
+        <div class="section-head">
+          <h2>一眼看全局</h2>
+          <p>从思维导图抽取出的核心结构，不再依赖原始 PNG。</p>
+        </div>
+        <div class="scoreboard"><div class="stat"><b>6</b><span>核心专题</span></div>
+<div class="stat"><b>5</b><span>运维指标</span></div>
+<div class="stat"><b>4</b><span>维护类型</span></div>
+<div class="stat"><b>4</b><span>遗留系统象限</span></div></div>
+      </section>
+      <section class="section">
+        <div class="section-head">
+          <h2>核心概念卡片</h2>
+          <p>按导图主分支整理成可扫描的复习块。</p>
+        </div>
+        <div class="grid cols-3">
+          
+      <article class="module" id="section-1">
+        <header><span>1</span><strong>技术指标</strong></header>
+        <div class="body">
+          <p><b>技术指标用于度量故障发现、响应、修复和稳定性。</b></p>
+          <ul><li>MTTR：平均故障修复时间。</li>
+<li>MTBF：平均故障间隔时间。</li>
+<li>MTTF：平均无故障时间 = 给定时间正常运行总时间 / 故障总数。</li>
+<li>MTTA：平均应答时间 = 出现告警到告警确认总时间 / 事件总数。</li>
+<li>MTTD：平均发现时间 = 故障发生到故障告警总时间 / 事件总数。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-2">
+        <header><span>2</span><strong>系统软件维护</strong></header>
+        <div class="body">
+          <p><b>维护类型按目的区分。</b></p>
+          <ul><li>改正性维护：bug。</li>
+<li>适应性维护：adapter 外部，如硬件更新。</li>
+<li>完善性维护：feature。</li>
+<li>预防性维护：refactor 内部。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-3">
+        <header><span>3</span><strong>系统运行管理</strong></header>
+        <div class="body">
+          <p><b>系统运行管理涉及用户、网络资源和软件资源。</b></p>
+          <ul><li>系统用户。</li>
+<li>网络资源。</li>
+<li>软件资源。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-4">
+        <header><span>4</span><strong>新旧系统转换</strong></header>
+        <div class="body">
+          <p><b>转换方式决定上线风险和迁移成本。</b></p>
+          <ul><li>直接转换。</li>
+<li>并行转换。</li>
+<li>分段转换。</li>
+<li>直接 &amp; 并行结合。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-5">
+        <header><span>5</span><strong>遗留系统</strong></header>
+        <div class="body">
+          <p><b>用业务价值 X 与技术水平 Y 判断策略。</b></p>
+          <ul><li>X：业务价值；Y：技术水平。</li>
+<li>一象限：高价值高技术，改造策略。</li>
+<li>二象限：高技术低价值，集成策略。</li>
+<li>三象限：低价值低技术，淘汰。</li>
+<li>四象限：高价值低技术，继承策略。</li>
+<li>新系统需兼容老系统的功能和数据模型。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-6">
+        <header><span>6</span><strong>故障管理</strong></header>
+        <div class="body">
+          <p><b>故障管理从发现到恢复再到收尾形成闭环。</b></p>
+          <ul><li>故障监视。</li>
+<li>故障调查。</li>
+<li>故障排查和恢复处理。</li>
+<li>故障收尾。</li></ul>
+        </div>
+      </article>
+        </div>
+      </section>
+      <section class="section" id="table">
+        <div class="section-head">
+          <h2>考点对照表</h2>
+          <p>把细节点压成“概念 - 关键词 - 记忆点”。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>高频考点</th><th>关键词</th><th>记忆点</th></tr></thead>
+            <tbody><tr><td>MTTR</td><td>平均故障修复时间</td><td>修复耗时</td></tr>
+<tr><td>MTBF</td><td>平均故障间隔时间</td><td>两次故障间隔</td></tr>
+<tr><td>维护类型</td><td>改正、适应、完善、预防</td><td>bug、adapter、feature、refactor</td></tr>
+<tr><td>转换方式</td><td>直接、并行、分段、混合</td><td>上线策略</td></tr>
+<tr><td>遗留系统</td><td>业务价值 X、技术水平 Y</td><td>四象限策略</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      
+      <section class="section" id="extra-table-1">
+        <div class="section-head">
+          <h2>运维指标速查</h2>
+          <p>MTT 系列指标容易混淆，按起点和终点记。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>指标</th><th>含义</th><th>公式 / 起止</th></tr></thead>
+            <tbody><tr><td>MTTR</td><td>平均故障修复时间</td><td>修复总时间 / 故障次数</td></tr>
+<tr><td>MTBF</td><td>平均故障间隔时间</td><td>两次故障之间平均时间</td></tr>
+<tr><td>MTTF</td><td>平均无故障时间</td><td>正常运行总时间 / 故障总数</td></tr>
+<tr><td>MTTA</td><td>平均应答时间</td><td>告警出现到确认 / 事件总数</td></tr>
+<tr><td>MTTD</td><td>平均发现时间</td><td>故障发生到告警 / 事件总数</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section" id="extra-table-2">
+        <div class="section-head">
+          <h2>维护类型对照</h2>
+          <p>维护类型常从英文提示词判断。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>类型</th><th>触发原因</th><th>提示词</th></tr></thead>
+            <tbody><tr><td>改正性维护</td><td>修复缺陷</td><td>bug</td></tr>
+<tr><td>适应性维护</td><td>适配外部环境变化</td><td>adapter 外部</td></tr>
+<tr><td>完善性维护</td><td>增强功能</td><td>feature</td></tr>
+<tr><td>预防性维护</td><td>内部优化重构</td><td>refactor 内部</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section" id="extra-table-3">
+        <div class="section-head">
+          <h2>遗留系统四象限</h2>
+          <p>业务价值和技术水平组合决定处理策略。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>象限</th><th>特征</th><th>策略</th></tr></thead>
+            <tbody><tr><td>一象限</td><td>高价值高技术</td><td>改造策略</td></tr>
+<tr><td>二象限</td><td>高技术低价值</td><td>集成策略</td></tr>
+<tr><td>三象限</td><td>低价值低技术</td><td>淘汰</td></tr>
+<tr><td>四象限</td><td>高价值低技术</td><td>继承策略</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <footer class="footer-note">
+        <span>来源：系统运行维护 思维导图知识点抽取</span>
+        <a class="link-button" href="../index.html">返回全部页面</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>软件测试知识点总结</title>
+  <style>
+    :root {
+      --paper: #fffaf0;
+      --paper-2: #fff3dc;
+      --ink: #1c1712;
+      --muted: #6e5b4b;
+      --line: rgba(53, 34, 18, 0.14);
+      --red: #ff6668;
+      --red-soft: #ffe0e1;
+      --orange: #ff9a56;
+      --orange-soft: #ffe9d9;
+      --green: #75caa7;
+      --green-soft: #def6ec;
+      --blue: #5dbde7;
+      --blue-soft: #dff4ff;
+      --purple: #d971df;
+      --purple-soft: #f8defa;
+      --yellow: #ffcf4d;
+      --yellow-soft: #fff4bf;
+      --shadow: 0 14px 34px rgba(94, 61, 25, 0.12);
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18px 18px, rgba(255, 207, 77, 0.18) 0 2px, transparent 3px),
+        linear-gradient(180deg, #fffdf7 0%, var(--paper) 38%, #fff7e8 100%);
+      background-size: 34px 34px, auto;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 48px; }
+    .poster {
+      background: rgba(255, 253, 247, 0.94);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      outline: 2px solid rgba(28, 23, 18, 0.1);
+      outline-offset: -8px;
+      overflow: hidden;
+    }
+    .hero {
+      padding: 30px 34px 24px;
+      background:
+        linear-gradient(90deg, rgba(255, 207, 77, 0.4), rgba(255, 154, 86, 0.22) 44%, rgba(117, 202, 167, 0.2)),
+        var(--paper-2);
+      border-bottom: 3px dashed rgba(28, 23, 18, 0.18);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      padding: 5px 10px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.72);
+      color: #8a431a;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    h1 { margin: 0; font-size: 48px; line-height: 1.05; font-weight: 900; text-wrap: balance; }
+    h1, .hero-note, .section-head p, .module, .stat, td, th { overflow-wrap: anywhere; }
+    h1 span { color: #ff7b33; text-shadow: 2px 2px 0 rgba(28, 23, 18, 0.14); }
+    .hero-note { max-width: 820px; margin: 14px 0 0; color: var(--muted); font-size: 17px; font-weight: 700; }
+    .quick-nav { display: flex; flex-wrap: wrap; gap: 9px; padding: 18px 34px 4px; background: #fffdf7; }
+    .quick-nav a, .link-button {
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(94, 61, 25, 0.08);
+      font-weight: 800;
+      color: #594334;
+    }
+    .section { padding: 26px 34px; border-top: 2px dashed rgba(28, 23, 18, 0.16); }
+    .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+    h2 { margin: 0; font-size: 27px; line-height: 1.2; font-weight: 900; text-wrap: balance; }
+    .section-head p { margin: 0; color: var(--muted); font-weight: 700; }
+    .scoreboard { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .stat { padding: 13px; border-radius: var(--radius); background: #fff; box-shadow: 0 5px 14px rgba(94, 61, 25, 0.08); }
+    .stat b { display: block; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+    .stat span { display: block; margin-top: 4px; color: var(--muted); font-weight: 800; }
+    .grid { display: grid; gap: 14px; }
+    .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .module { background: #fff; border-radius: var(--radius); box-shadow: 0 8px 20px rgba(94, 61, 25, 0.1); overflow: hidden; min-width: 0; }
+    .module header { display: flex; align-items: center; gap: 9px; min-height: 50px; padding: 10px 14px; font-weight: 900; font-size: 18px; }
+    .module .body { padding: 14px; }
+    .module p, .module ul { margin: 0; }
+    .module ul { padding-left: 1.1em; }
+    .module li + li { margin-top: 7px; }
+    .module:nth-child(6n+1) header { background: var(--red); }
+    .module:nth-child(6n+2) header { background: var(--orange); }
+    .module:nth-child(6n+3) header { background: var(--green); }
+    .module:nth-child(6n+4) header { background: var(--yellow); }
+    .module:nth-child(6n+5) header { background: var(--purple); }
+    .module:nth-child(6n+6) header { background: var(--blue); }
+    .module:nth-child(6n+1) { background: var(--red-soft); }
+    .module:nth-child(6n+2) { background: var(--orange-soft); }
+    .module:nth-child(6n+3) { background: var(--green-soft); }
+    .module:nth-child(6n+4) { background: var(--yellow-soft); }
+    .module:nth-child(6n+5) { background: var(--purple-soft); }
+    .module:nth-child(6n+6) { background: var(--blue-soft); }
+    .table-wrap { overflow-x: auto; border-radius: var(--radius); box-shadow: 0 8px 20px rgba(94, 61, 25, 0.1); background: #fff; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; background: #fff; }
+    th, td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th { background: #fff0cf; font-size: 15px; font-weight: 900; }
+    td { color: #3c3028; font-weight: 650; }
+    tr:last-child td { border-bottom: 0; }
+    .footer-note { display: flex; justify-content: space-between; gap: 18px; padding: 18px 34px 26px; border-top: 2px dashed rgba(28, 23, 18, 0.16); color: var(--muted); font-weight: 800; }
+    @media (max-width: 900px) {
+      .scoreboard, .cols-3 { grid-template-columns: 1fr; }
+      h1 { font-size: 34px; }
+      .hero, .section, .quick-nav, .footer-note { padding-left: 22px; padding-right: 22px; }
+    }
+    @media (max-width: 520px) {
+      body { overflow-x: hidden; }
+      .page { width: 100%; margin: 0; padding: 10px 8px 42px; }
+      .poster, .hero, .section, .quick-nav, .footer-note { max-width: 100%; }
+      .poster { outline-offset: -5px; }
+      .hero, .section, .quick-nav, .footer-note { padding-left: 14px; padding-right: 14px; }
+      h1 { font-size: 30px; line-height: 1.12; }
+      h1 span { display: block; }
+      .hero-note, .section-head p, .module li, .module p, .stat span, td, th, .quick-nav a, .link-button { word-break: break-all; overflow-wrap: anywhere; }
+      .quick-nav { gap: 8px; }
+      .quick-nav a, .link-button { max-width: 100%; min-height: 38px; padding: 6px 10px; white-space: normal; flex: 0 1 auto; }
+      .table-wrap { max-width: 100%; }
+      table { min-width: 640px; }
+      .footer-note { display: block; }
+      .footer-note .link-button { margin-top: 10px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .page { width: 100%; padding: 0; }
+      .poster, .module, .stat, .table-wrap { box-shadow: none; }
+      .quick-nav { display: none; }
+    }
+    </style>
+</head>
+<body>
+  <main class="page">
+    <article class="poster">
+      <section class="hero">
+        <p class="eyebrow">软考知识导图 · HTML 总结</p>
+        <h1>软件测试 <span>知识点总结</span></h1>
+        <p class="hero-note">按测试对象、测试阶段、测试模型、黑白盒、静动态测试和覆盖标准完整整理，保留源导图中的覆盖能力分值。</p>
+      </section>
+      <nav class="quick-nav" aria-label="页面导航">
+        <a href="../index.html">全部页面</a>
+        <a href="#section-1">测试对象</a>
+<a href="#section-2">测试阶段</a>
+<a href="#section-3">软件测试模型</a>
+<a href="#section-4">被测程序是否可见</a>
+<a href="#section-5">覆盖标准</a>
+<a href="#section-6">是否执行被测程序</a>
+        <a href="#table">对照表</a>
+        <a href="#extra-table-1">测试阶段速查</a>
+<a href="#extra-table-2">覆盖标准与错误发现能力</a>
+<a href="#extra-table-3">黑盒、白盒、灰盒</a>
+<a href="#extra-table-4">静态与动态测试</a>
+      </nav>
+      <section class="section">
+        <div class="section-head">
+          <h2>一眼看全局</h2>
+          <p>从思维导图抽取出的核心结构，不再依赖原始 PNG。</p>
+        </div>
+        <div class="scoreboard"><div class="stat"><b>5</b><span>核心专题</span></div>
+<div class="stat"><b>7</b><span>测试对象</span></div>
+<div class="stat"><b>3</b><span>测试模型</span></div>
+<div class="stat"><b>6</b><span>覆盖标准</span></div></div>
+      </section>
+      <section class="section">
+        <div class="section-head">
+          <h2>核心概念卡片</h2>
+          <p>按导图主分支整理成可扫描的复习块。</p>
+        </div>
+        <div class="grid cols-3">
+          
+      <article class="module" id="section-1">
+        <header><span>1</span><strong>测试对象</strong></header>
+        <div class="body">
+          <p><b>测试对象从功能扩展到性能、安全、兼容、界面、易用和稳定。</b></p>
+          <ul><li>功能测试：根据产品特性、操作描述、用户场景测试。</li>
+<li>功能测试细项：链接测试、表单测试、数据校验、Cookies 测试、数据库测试。</li>
+<li>性能测试：强度测试、负载测试、压力测试、并发测试、容量测试、可靠性测试。</li>
+<li>安全测试、兼容性测试、界面测试、易用性测试、稳定性测试。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-2">
+        <header><span>2</span><strong>测试阶段</strong></header>
+        <div class="body">
+          <p><b>不同阶段的对象和范围不同。</b></p>
+          <ul><li>单元测试：白盒为主、黑盒为辅；最小可测试单元。</li>
+<li>集成测试：以模块和子系统为单位。</li>
+<li>集成策略：一次性组装、增量式组装。</li>
+<li>系统测试：整体测试，黑盒为主。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-3">
+        <header><span>3</span><strong>软件测试模型</strong></header>
+        <div class="body">
+          <p><b>测试模型描述测试与开发活动的组织关系。</b></p>
+          <ul><li>V 模型：Base 模型，测试与开发同步进行。</li>
+<li>H 模型：测试独立，贯穿整个生命周期。</li>
+<li>X 模型：单独程序片段进行测试，交错进行。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-4">
+        <header><span>4</span><strong>被测程序是否可见</strong></header>
+        <div class="body">
+          <p><b>按是否知道内部结构划分黑盒、白盒和灰盒。</b></p>
+          <ul><li>黑盒测试：功能测试；错误发现包括功能、数据结构。</li>
+<li>黑盒用例设计方法：等价类划分法。</li>
+<li>白盒测试：结构测试。</li>
+<li>灰盒测试：介于黑盒与白盒之间。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-5">
+        <header><span>5</span><strong>覆盖标准</strong></header>
+        <div class="body">
+          <p><b>白盒测试的覆盖标准体现发现错误能力差异。</b></p>
+          <ul><li>路径覆盖：发现错误能力 6。</li>
+<li>条件组合覆盖：各判定各条件组合，能力 5。</li>
+<li>判定条件覆盖：判定 + 条件，能力 5。</li>
+<li>条件覆盖：每个条件走一次，能力 2.5。</li>
+<li>判定覆盖：每个判定走一次，能力 2.5。</li>
+<li>语句覆盖：每条语句执行一次，能力 1。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-6">
+        <header><span>6</span><strong>是否执行被测程序</strong></header>
+        <div class="body">
+          <p><b>静态测试不执行程序，动态测试执行程序并观察结果。</b></p>
+          <ul><li>静态测试：通过分析源码语法、结构、接口等检查。</li>
+<li>静态测试包括代码检查、静态结构分析、技术要求高的技术复审。</li>
+<li>静态分析点：数据流、控制流、表达式、接口分析。</li>
+<li>动态测试：构造测试用例，执行程序，分析程序结果。</li></ul>
+        </div>
+      </article>
+        </div>
+      </section>
+      <section class="section" id="table">
+        <div class="section-head">
+          <h2>考点对照表</h2>
+          <p>把细节点压成“概念 - 关键词 - 记忆点”。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>高频考点</th><th>关键词</th><th>记忆点</th></tr></thead>
+            <tbody><tr><td>测试对象</td><td>功能、性能、安全、兼容、界面、易用、稳定</td><td>对象维度</td></tr>
+<tr><td>测试阶段</td><td>单元、集成、系统</td><td>范围逐步扩大</td></tr>
+<tr><td>测试模型</td><td>V、H、X</td><td>同步、独立贯穿、片段交错</td></tr>
+<tr><td>黑白盒</td><td>功能 / 结构</td><td>是否可见内部结构</td></tr>
+<tr><td>静动态</td><td>是否执行程序</td><td>静态不运行，动态运行</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      
+      <section class="section" id="extra-table-1">
+        <div class="section-head">
+          <h2>测试阶段速查</h2>
+          <p>阶段题通常问对象、方法和范围。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>阶段</th><th>测试对象</th><th>特点</th></tr></thead>
+            <tbody><tr><td>单元测试</td><td>最小可测试单元</td><td>白盒为主，黑盒为辅</td></tr>
+<tr><td>集成测试</td><td>模块和子系统</td><td>一次性组装或增量式组装</td></tr>
+<tr><td>系统测试</td><td>完整系统</td><td>整体测试，黑盒为主</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section" id="extra-table-2">
+        <div class="section-head">
+          <h2>覆盖标准与错误发现能力</h2>
+          <p>源图给出了覆盖标准的能力分值，可直接背排序。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>覆盖标准</th><th>说明</th><th>发现错误能力</th></tr></thead>
+            <tbody><tr><td>路径覆盖</td><td>覆盖程序路径</td><td>6</td></tr>
+<tr><td>条件组合覆盖</td><td>各判定各条件组合</td><td>5</td></tr>
+<tr><td>判定条件覆盖</td><td>判定 + 条件</td><td>5</td></tr>
+<tr><td>条件覆盖</td><td>每个条件走一次</td><td>2.5</td></tr>
+<tr><td>判定覆盖</td><td>每个判定走一次</td><td>2.5</td></tr>
+<tr><td>语句覆盖</td><td>每条语句执行一次</td><td>1</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section" id="extra-table-3">
+        <div class="section-head">
+          <h2>黑盒、白盒、灰盒</h2>
+          <p>核心区分标准是内部结构是否可见。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>类型</th><th>是否关注内部</th><th>典型内容</th></tr></thead>
+            <tbody><tr><td>黑盒测试</td><td>否</td><td>功能测试，等价类划分</td></tr>
+<tr><td>白盒测试</td><td>是</td><td>结构测试，覆盖标准</td></tr>
+<tr><td>灰盒测试</td><td>部分</td><td>介于黑盒和白盒之间</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section" id="extra-table-4">
+        <div class="section-head">
+          <h2>静态与动态测试</h2>
+          <p>是否执行程序是最直接判断标准。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>类型</th><th>是否执行</th><th>关注点</th></tr></thead>
+            <tbody><tr><td>静态测试</td><td>不执行</td><td>源码语法、结构、接口、数据流、控制流</td></tr>
+<tr><td>动态测试</td><td>执行</td><td>构造测试用例，运行程序，分析结果</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <footer class="footer-note">
+        <span>来源：软件测试 思维导图知识点抽取</span>
+        <a class="link-button" href="../index.html">返回全部页面</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

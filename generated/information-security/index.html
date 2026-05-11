@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>信息安全知识点总结</title>
+  <style>
+    :root {
+      --paper: #fffaf0;
+      --paper-2: #fff3dc;
+      --ink: #1c1712;
+      --muted: #6e5b4b;
+      --line: rgba(53, 34, 18, 0.14);
+      --red: #ff6668;
+      --red-soft: #ffe0e1;
+      --orange: #ff9a56;
+      --orange-soft: #ffe9d9;
+      --green: #75caa7;
+      --green-soft: #def6ec;
+      --blue: #5dbde7;
+      --blue-soft: #dff4ff;
+      --purple: #d971df;
+      --purple-soft: #f8defa;
+      --yellow: #ffcf4d;
+      --yellow-soft: #fff4bf;
+      --shadow: 0 14px 34px rgba(94, 61, 25, 0.12);
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18px 18px, rgba(255, 207, 77, 0.18) 0 2px, transparent 3px),
+        linear-gradient(180deg, #fffdf7 0%, var(--paper) 38%, #fff7e8 100%);
+      background-size: 34px 34px, auto;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 48px; }
+    .poster {
+      background: rgba(255, 253, 247, 0.94);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      outline: 2px solid rgba(28, 23, 18, 0.1);
+      outline-offset: -8px;
+      overflow: hidden;
+    }
+    .hero {
+      padding: 30px 34px 24px;
+      background:
+        linear-gradient(90deg, rgba(255, 207, 77, 0.4), rgba(255, 154, 86, 0.22) 44%, rgba(117, 202, 167, 0.2)),
+        var(--paper-2);
+      border-bottom: 3px dashed rgba(28, 23, 18, 0.18);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      padding: 5px 10px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.72);
+      color: #8a431a;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    h1 { margin: 0; font-size: 48px; line-height: 1.05; font-weight: 900; text-wrap: balance; }
+    h1, .hero-note, .section-head p, .module, .stat, td, th { overflow-wrap: anywhere; }
+    h1 span { color: #ff7b33; text-shadow: 2px 2px 0 rgba(28, 23, 18, 0.14); }
+    .hero-note { max-width: 820px; margin: 14px 0 0; color: var(--muted); font-size: 17px; font-weight: 700; }
+    .quick-nav { display: flex; flex-wrap: wrap; gap: 9px; padding: 18px 34px 4px; background: #fffdf7; }
+    .quick-nav a, .link-button {
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(94, 61, 25, 0.08);
+      font-weight: 800;
+      color: #594334;
+    }
+    .section { padding: 26px 34px; border-top: 2px dashed rgba(28, 23, 18, 0.16); }
+    .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+    h2 { margin: 0; font-size: 27px; line-height: 1.2; font-weight: 900; text-wrap: balance; }
+    .section-head p { margin: 0; color: var(--muted); font-weight: 700; }
+    .scoreboard { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .stat { padding: 13px; border-radius: var(--radius); background: #fff; box-shadow: 0 5px 14px rgba(94, 61, 25, 0.08); }
+    .stat b { display: block; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+    .stat span { display: block; margin-top: 4px; color: var(--muted); font-weight: 800; }
+    .grid { display: grid; gap: 14px; }
+    .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .module { background: #fff; border-radius: var(--radius); box-shadow: 0 8px 20px rgba(94, 61, 25, 0.1); overflow: hidden; min-width: 0; }
+    .module header { display: flex; align-items: center; gap: 9px; min-height: 50px; padding: 10px 14px; font-weight: 900; font-size: 18px; }
+    .module .body { padding: 14px; }
+    .module p, .module ul { margin: 0; }
+    .module ul { padding-left: 1.1em; }
+    .module li + li { margin-top: 7px; }
+    .module:nth-child(6n+1) header { background: var(--red); }
+    .module:nth-child(6n+2) header { background: var(--orange); }
+    .module:nth-child(6n+3) header { background: var(--green); }
+    .module:nth-child(6n+4) header { background: var(--yellow); }
+    .module:nth-child(6n+5) header { background: var(--purple); }
+    .module:nth-child(6n+6) header { background: var(--blue); }
+    .module:nth-child(6n+1) { background: var(--red-soft); }
+    .module:nth-child(6n+2) { background: var(--orange-soft); }
+    .module:nth-child(6n+3) { background: var(--green-soft); }
+    .module:nth-child(6n+4) { background: var(--yellow-soft); }
+    .module:nth-child(6n+5) { background: var(--purple-soft); }
+    .module:nth-child(6n+6) { background: var(--blue-soft); }
+    .table-wrap { overflow-x: auto; border-radius: var(--radius); box-shadow: 0 8px 20px rgba(94, 61, 25, 0.1); background: #fff; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; background: #fff; }
+    th, td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th { background: #fff0cf; font-size: 15px; font-weight: 900; }
+    td { color: #3c3028; font-weight: 650; }
+    tr:last-child td { border-bottom: 0; }
+    .footer-note { display: flex; justify-content: space-between; gap: 18px; padding: 18px 34px 26px; border-top: 2px dashed rgba(28, 23, 18, 0.16); color: var(--muted); font-weight: 800; }
+    @media (max-width: 900px) {
+      .scoreboard, .cols-3 { grid-template-columns: 1fr; }
+      h1 { font-size: 34px; }
+      .hero, .section, .quick-nav, .footer-note { padding-left: 22px; padding-right: 22px; }
+    }
+    @media (max-width: 520px) {
+      body { overflow-x: hidden; }
+      .page { width: 100%; margin: 0; padding: 10px 8px 42px; }
+      .poster, .hero, .section, .quick-nav, .footer-note { max-width: 100%; }
+      .poster { outline-offset: -5px; }
+      .hero, .section, .quick-nav, .footer-note { padding-left: 14px; padding-right: 14px; }
+      h1 { font-size: 30px; line-height: 1.12; }
+      h1 span { display: block; }
+      .hero-note, .section-head p, .module li, .module p, .stat span, td, th, .quick-nav a, .link-button { word-break: break-all; overflow-wrap: anywhere; }
+      .quick-nav { gap: 8px; }
+      .quick-nav a, .link-button { max-width: 100%; min-height: 38px; padding: 6px 10px; white-space: normal; flex: 0 1 auto; }
+      .table-wrap { max-width: 100%; }
+      table { min-width: 640px; }
+      .footer-note { display: block; }
+      .footer-note .link-button { margin-top: 10px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .page { width: 100%; padding: 0; }
+      .poster, .module, .stat, .table-wrap { box-shadow: none; }
+      .quick-nav { display: none; }
+    }
+    </style>
+</head>
+<body>
+  <main class="page">
+    <article class="poster">
+      <section class="hero">
+        <p class="eyebrow">软考知识导图 · HTML 总结</p>
+        <h1>信息安全 <span>知识点总结</span></h1>
+        <p class="hero-note">把访问控制、密钥管理、认证、通信安全、数据加密和安全体系按导图完整拆成可复习的安全知识框架。</p>
+      </section>
+      <nav class="quick-nav" aria-label="页面导航">
+        <a href="../index.html">全部页面</a>
+        <a href="#section-1">系统访问控制技术</a>
+<a href="#section-2">密钥管理</a>
+<a href="#section-3">认证</a>
+<a href="#section-4">通信安全</a>
+<a href="#section-5">数据加密</a>
+<a href="#section-6">系统安全体系</a>
+        <a href="#table">对照表</a>
+        <a href="#extra-table-1">加密算法速查</a>
+<a href="#extra-table-2">访问控制类型</a>
+<a href="#extra-table-3">认证链路速查</a>
+<a href="#extra-table-4">通信协议与场景</a>
+      </nav>
+      <section class="section">
+        <div class="section-head">
+          <h2>一眼看全局</h2>
+          <p>从思维导图抽取出的核心结构，不再依赖原始 PNG。</p>
+        </div>
+        <div class="scoreboard"><div class="stat"><b>6</b><span>核心专题</span></div>
+<div class="stat"><b>5</b><span>访问控制模型</span></div>
+<div class="stat"><b>8</b><span>加密算法</span></div>
+<div class="stat"><b>5</b><span>安全协议</span></div></div>
+      </section>
+      <section class="section">
+        <div class="section-head">
+          <h2>核心概念卡片</h2>
+          <p>按导图主分支整理成可扫描的复习块。</p>
+        </div>
+        <div class="grid cols-3">
+          
+      <article class="module" id="section-1">
+        <header><span>1</span><strong>系统访问控制技术</strong></header>
+        <div class="body">
+          <p><b>访问控制决定主体能否访问客体以及可执行哪些操作。</b></p>
+          <ul><li>自主访问控制 DAC：主体可自主决定访问权限。</li>
+<li>强制访问控制 MAC：基于安全级别和安全策略，常见模型有 Lattice、Biba、Bell-LaPadula。</li>
+<li>基于角色 RBAC：用户通过角色获得权限。</li>
+<li>基于任务 TBAC：围绕任务和工作流控制权限。</li>
+<li>基于对象 OBAC：围绕对象属性与策略控制权限。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-2">
+        <header><span>2</span><strong>密钥管理</strong></header>
+        <div class="body">
+          <p><b>密钥管理根据网络边界和信任体系选择不同机制。</b></p>
+          <ul><li>KMI 机制：适用封闭网。</li>
+<li>PKI 机制：适用开放网，含 CA 组件。</li>
+<li>SPK 机制：规范化专用网。</li>
+<li>密钥管理要解决密钥产生、分发、存储、更新、撤销和恢复。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-3">
+        <header><span>3</span><strong>认证</strong></header>
+        <div class="body">
+          <p><b>认证部分围绕身份确认、完整性、防伪造和防抵赖。</b></p>
+          <ul><li>数字签名基于 Hash 算法。</li>
+<li>签名创建：对文件做 Hash 计算，再将摘要结果私钥加密。</li>
+<li>签名验证：Hash 计算、公钥解密、对比摘要。</li>
+<li>杂凑算法：MD5、SHA。</li>
+<li>数字证书：解决数字签名的解密公钥可信性，依赖 CA 证书中心。</li>
+<li>身份认证：确认访问主体的身份。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-4">
+        <header><span>4</span><strong>通信安全</strong></header>
+        <div class="body">
+          <p><b>通信安全通过安全协议保护传输、邮件、网络层和登录过程。</b></p>
+          <ul><li>SSL：传输层安全协议，40 位 RC4 算法；TLS 为升级版。</li>
+<li>HTTPS = HTTP + SSL。</li>
+<li>PGP：基于 RSA 的邮件加密协议。</li>
+<li>IPsec：工业标准网络安全协议，针对 IPv4/6。</li>
+<li>Kerberos：用于内网安全环境。</li>
+<li>单点登录：外壳脚本、CAS、OAuth、LDAP。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-5">
+        <header><span>5</span><strong>数据加密</strong></header>
+        <div class="body">
+          <p><b>对称加密适合数据加密，非对称加密更常用于密钥交换和数字签名。</b></p>
+          <ul><li>AES：128/192/256 位，最常用。</li>
+<li>DES：56 位。</li>
+<li>3DES：三次 DES，112 位。</li>
+<li>RC-5：0-2040 位，常用 128 位，加密轮数可变。</li>
+<li>IDEA：128 位，类似 3DES，明文密文均为 64 位。</li>
+<li>RSA：1024/2048 位，基于大整数分解，常用于密钥交换和数字签名。</li>
+<li>ECC：160-521 位。</li>
+<li>SM2/SM9：非对称加密，通常密钥交换、数字签名较多。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-6">
+        <header><span>6</span><strong>系统安全体系</strong></header>
+        <div class="body">
+          <p><b>安全体系从实体、运行、信息、人员和等级保护多个角度组织。</b></p>
+          <ul><li>实体安全：计算机设备等实体。</li>
+<li>运行安全：系统风险管理、审计跟踪、备份与恢复、应急。</li>
+<li>信息安全：操作系统安全、数据库安全、网络安全、病毒防护、访问控制、数据加密认证。</li>
+<li>人员安全：人员安全、法律意识。</li>
+<li>用户自主保护：普通内联网用户。</li>
+<li>系统审计保护：内联网但需保密的非重要单位。</li>
+<li>安全标记保护：地方机关、金融机构。</li>
+<li>结构化保护：中央国家机关等关键部门。</li>
+<li>访问验证保护：国防。</li></ul>
+        </div>
+      </article>
+        </div>
+      </section>
+      <section class="section" id="table">
+        <div class="section-head">
+          <h2>考点对照表</h2>
+          <p>把细节点压成“概念 - 关键词 - 记忆点”。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>高频考点</th><th>关键词</th><th>记忆点</th></tr></thead>
+            <tbody><tr><td>访问控制</td><td>DAC、MAC、RBAC、TBAC、OBAC</td><td>自主、强制、角色、任务、对象</td></tr>
+<tr><td>密钥管理</td><td>KMI、PKI、SPK</td><td>封闭网、开放网、专用网</td></tr>
+<tr><td>认证</td><td>Hash、数字签名、证书、身份认证</td><td>完整性、可信公钥、身份确认</td></tr>
+<tr><td>通信安全</td><td>SSL、HTTPS、PGP、IPsec、Kerberos、SSO</td><td>传输、邮件、网络层、登录</td></tr>
+<tr><td>安全体系</td><td>实体、运行、信息、人员、等级保护</td><td>从对象和保护级别两条线记</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      
+      <section class="section" id="extra-table-1">
+        <div class="section-head">
+          <h2>加密算法速查</h2>
+          <p>先区分对称与非对称，再记位数和典型用途。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>算法</th><th>类型 / 位数</th><th>用途或特点</th></tr></thead>
+            <tbody><tr><td>AES</td><td>对称；128/192/256 位</td><td>最常用</td></tr>
+<tr><td>DES</td><td>对称；56 位</td><td>传统算法</td></tr>
+<tr><td>3DES</td><td>对称；112 位</td><td>三次 DES</td></tr>
+<tr><td>RC-5</td><td>对称；0-2040 位，常用 128 位</td><td>轮数可变</td></tr>
+<tr><td>IDEA</td><td>对称；128 位</td><td>类似 3DES，明密文 64 位</td></tr>
+<tr><td>RSA</td><td>非对称；1024/2048 位</td><td>密钥交换、数字签名</td></tr>
+<tr><td>ECC</td><td>非对称；160-521 位</td><td>短密钥高强度</td></tr>
+<tr><td>SM2/SM9</td><td>非对称</td><td>国密体系，签名和密钥交换</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section" id="extra-table-2">
+        <div class="section-head">
+          <h2>访问控制类型</h2>
+          <p>访问控制模型常直接考缩写和含义。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>模型</th><th>全称 / 含义</th><th>记忆点</th></tr></thead>
+            <tbody><tr><td>DAC</td><td>自主访问控制</td><td>主体自主分配权限</td></tr>
+<tr><td>MAC</td><td>强制访问控制</td><td>安全级别与策略强制约束</td></tr>
+<tr><td>RBAC</td><td>基于角色</td><td>用户-角色-权限</td></tr>
+<tr><td>TBAC</td><td>基于任务</td><td>围绕任务动态授权</td></tr>
+<tr><td>OBAC</td><td>基于对象</td><td>围绕对象属性和策略</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section" id="extra-table-3">
+        <div class="section-head">
+          <h2>认证链路速查</h2>
+          <p>签名、证书、身份认证经常混合在同一道题里。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>概念</th><th>过程</th><th>解决问题</th></tr></thead>
+            <tbody><tr><td>数字签名创建</td><td>Hash 文件，再用私钥加密摘要</td><td>完整性、防伪造、防抵赖</td></tr>
+<tr><td>数字签名验证</td><td>Hash 计算、公钥解密、摘要对比</td><td>验证内容和身份</td></tr>
+<tr><td>数字证书</td><td>CA 绑定主体和公钥</td><td>公钥可信性</td></tr>
+<tr><td>身份认证</td><td>确认访问主体身份</td><td>你是谁</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section" id="extra-table-4">
+        <div class="section-head">
+          <h2>通信协议与场景</h2>
+          <p>协议题按所在层次和典型用途来记。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>协议 / 技术</th><th>场景</th><th>要点</th></tr></thead>
+            <tbody><tr><td>SSL / TLS</td><td>传输层安全</td><td>TLS 是 SSL 升级版</td></tr>
+<tr><td>HTTPS</td><td>Web 安全访问</td><td>HTTP + SSL</td></tr>
+<tr><td>PGP</td><td>邮件加密</td><td>基于 RSA</td></tr>
+<tr><td>IPsec</td><td>网络层安全</td><td>针对 IPv4/6</td></tr>
+<tr><td>Kerberos</td><td>内网认证</td><td>内网安全环境</td></tr>
+<tr><td>CAS / OAuth / LDAP</td><td>单点登录</td><td>统一登录入口</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <footer class="footer-note">
+        <span>来源：信息安全 思维导图知识点抽取</span>
+        <a class="link-button" href="../index.html">返回全部页面</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

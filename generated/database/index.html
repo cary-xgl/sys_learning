@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数据库知识点总结</title>
+  <style>
+    :root {
+      --paper: #fffaf0;
+      --paper-2: #fff3dc;
+      --ink: #1c1712;
+      --muted: #6e5b4b;
+      --line: rgba(53, 34, 18, 0.14);
+      --red: #ff6668;
+      --red-soft: #ffe0e1;
+      --orange: #ff9a56;
+      --orange-soft: #ffe9d9;
+      --green: #75caa7;
+      --green-soft: #def6ec;
+      --blue: #5dbde7;
+      --blue-soft: #dff4ff;
+      --purple: #d971df;
+      --purple-soft: #f8defa;
+      --yellow: #ffcf4d;
+      --yellow-soft: #fff4bf;
+      --shadow: 0 14px 34px rgba(94, 61, 25, 0.12);
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18px 18px, rgba(255, 207, 77, 0.18) 0 2px, transparent 3px),
+        linear-gradient(180deg, #fffdf7 0%, var(--paper) 38%, #fff7e8 100%);
+      background-size: 34px 34px, auto;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 48px; }
+    .poster {
+      background: rgba(255, 253, 247, 0.94);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      outline: 2px solid rgba(28, 23, 18, 0.1);
+      outline-offset: -8px;
+      overflow: hidden;
+    }
+    .hero {
+      padding: 30px 34px 24px;
+      background:
+        linear-gradient(90deg, rgba(255, 207, 77, 0.4), rgba(255, 154, 86, 0.22) 44%, rgba(117, 202, 167, 0.2)),
+        var(--paper-2);
+      border-bottom: 3px dashed rgba(28, 23, 18, 0.18);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      padding: 5px 10px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.72);
+      color: #8a431a;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    h1 { margin: 0; font-size: 48px; line-height: 1.05; font-weight: 900; text-wrap: balance; }
+    h1, .hero-note, .section-head p, .module, .stat, td, th { overflow-wrap: anywhere; }
+    h1 span { color: #ff7b33; text-shadow: 2px 2px 0 rgba(28, 23, 18, 0.14); }
+    .hero-note { max-width: 820px; margin: 14px 0 0; color: var(--muted); font-size: 17px; font-weight: 700; }
+    .quick-nav { display: flex; flex-wrap: wrap; gap: 9px; padding: 18px 34px 4px; background: #fffdf7; }
+    .quick-nav a, .link-button {
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(94, 61, 25, 0.08);
+      font-weight: 800;
+      color: #594334;
+    }
+    .section { padding: 26px 34px; border-top: 2px dashed rgba(28, 23, 18, 0.16); }
+    .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+    h2 { margin: 0; font-size: 27px; line-height: 1.2; font-weight: 900; text-wrap: balance; }
+    .section-head p { margin: 0; color: var(--muted); font-weight: 700; }
+    .scoreboard { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .stat { padding: 13px; border-radius: var(--radius); background: #fff; box-shadow: 0 5px 14px rgba(94, 61, 25, 0.08); }
+    .stat b { display: block; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+    .stat span { display: block; margin-top: 4px; color: var(--muted); font-weight: 800; }
+    .grid { display: grid; gap: 14px; }
+    .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .module { background: #fff; border-radius: var(--radius); box-shadow: 0 8px 20px rgba(94, 61, 25, 0.1); overflow: hidden; min-width: 0; }
+    .module header { display: flex; align-items: center; gap: 9px; min-height: 50px; padding: 10px 14px; font-weight: 900; font-size: 18px; }
+    .module .body { padding: 14px; }
+    .module p, .module ul { margin: 0; }
+    .module ul { padding-left: 1.1em; }
+    .module li + li { margin-top: 7px; }
+    .module:nth-child(6n+1) header { background: var(--red); }
+    .module:nth-child(6n+2) header { background: var(--orange); }
+    .module:nth-child(6n+3) header { background: var(--green); }
+    .module:nth-child(6n+4) header { background: var(--yellow); }
+    .module:nth-child(6n+5) header { background: var(--purple); }
+    .module:nth-child(6n+6) header { background: var(--blue); }
+    .module:nth-child(6n+1) { background: var(--red-soft); }
+    .module:nth-child(6n+2) { background: var(--orange-soft); }
+    .module:nth-child(6n+3) { background: var(--green-soft); }
+    .module:nth-child(6n+4) { background: var(--yellow-soft); }
+    .module:nth-child(6n+5) { background: var(--purple-soft); }
+    .module:nth-child(6n+6) { background: var(--blue-soft); }
+    .table-wrap { overflow-x: auto; border-radius: var(--radius); box-shadow: 0 8px 20px rgba(94, 61, 25, 0.1); background: #fff; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; background: #fff; }
+    th, td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th { background: #fff0cf; font-size: 15px; font-weight: 900; }
+    td { color: #3c3028; font-weight: 650; }
+    tr:last-child td { border-bottom: 0; }
+    .footer-note { display: flex; justify-content: space-between; gap: 18px; padding: 18px 34px 26px; border-top: 2px dashed rgba(28, 23, 18, 0.16); color: var(--muted); font-weight: 800; }
+    @media (max-width: 900px) {
+      .scoreboard, .cols-3 { grid-template-columns: 1fr; }
+      h1 { font-size: 34px; }
+      .hero, .section, .quick-nav, .footer-note { padding-left: 22px; padding-right: 22px; }
+    }
+    @media (max-width: 520px) {
+      body { overflow-x: hidden; }
+      .page { width: 100%; margin: 0; padding: 10px 8px 42px; }
+      .poster, .hero, .section, .quick-nav, .footer-note { max-width: 100%; }
+      .poster { outline-offset: -5px; }
+      .hero, .section, .quick-nav, .footer-note { padding-left: 14px; padding-right: 14px; }
+      h1 { font-size: 30px; line-height: 1.12; }
+      h1 span { display: block; }
+      .hero-note, .section-head p, .module li, .module p, .stat span, td, th, .quick-nav a, .link-button { word-break: break-all; overflow-wrap: anywhere; }
+      .quick-nav { gap: 8px; }
+      .quick-nav a, .link-button { max-width: 100%; min-height: 38px; padding: 6px 10px; white-space: normal; flex: 0 1 auto; }
+      .table-wrap { max-width: 100%; }
+      table { min-width: 640px; }
+      .footer-note { display: block; }
+      .footer-note .link-button { margin-top: 10px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .page { width: 100%; padding: 0; }
+      .poster, .module, .stat, .table-wrap { box-shadow: none; }
+      .quick-nav { display: none; }
+    }
+    </style>
+</head>
+<body>
+  <main class="page">
+    <article class="poster">
+      <section class="hero">
+        <p class="eyebrow">软考知识导图 · HTML 总结</p>
+        <h1>数据库 <span>知识点总结</span></h1>
+        <p class="hero-note">从模式、设计、依赖、范式、事务、备份、仓库、分布式与性能优化完整展开，尽量保留源导图的层级和细节点。</p>
+      </section>
+      <nav class="quick-nav" aria-label="页面导航">
+        <a href="../index.html">全部页面</a>
+        <a href="#section-1">数据库模式</a>
+<a href="#section-2">数据库设计阶段</a>
+<a href="#section-3">函数依赖</a>
+<a href="#section-4">范式与规范化</a>
+<a href="#section-5">事务 ACID</a>
+<a href="#section-6">事务隔离级别</a>
+<a href="#section-7">事务锁</a>
+<a href="#section-8">备份与恢复</a>
+<a href="#section-9">数仓与分布式数据库</a>
+<a href="#section-10">性能优化与完整性约束</a>
+        <a href="#table">对照表</a>
+        <a href="#extra-table-1">函数依赖速查</a>
+<a href="#extra-table-2">范式速查</a>
+<a href="#extra-table-3">事务隔离与并发问题</a>
+<a href="#extra-table-4">备份、数仓与分布式</a>
+      </nav>
+      <section class="section">
+        <div class="section-head">
+          <h2>一眼看全局</h2>
+          <p>从思维导图抽取出的核心结构，不再依赖原始 PNG。</p>
+        </div>
+        <div class="scoreboard"><div class="stat"><b>9</b><span>核心专题</span></div>
+<div class="stat"><b>5</b><span>范式层级</span></div>
+<div class="stat"><b>4</b><span>ACID 特性</span></div>
+<div class="stat"><b>4</b><span>备份类型</span></div></div>
+      </section>
+      <section class="section">
+        <div class="section-head">
+          <h2>核心概念卡片</h2>
+          <p>按导图主分支整理成可扫描的复习块。</p>
+        </div>
+        <div class="grid cols-3">
+          
+      <article class="module" id="section-1">
+        <header><span>1</span><strong>数据库模式</strong></header>
+        <div class="body">
+          <p><b>三级模式用于区分用户视图、全局逻辑结构和底层存储实现。</b></p>
+          <ul><li>外部模式：面向用户的局部视图。</li>
+<li>概念模式：DBA 关注的全局逻辑结构。</li>
+<li>内部模式：系统程序员关注的物理存储结构。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-2">
+        <header><span>2</span><strong>数据库设计阶段</strong></header>
+        <div class="body">
+          <p><b>数据库设计从需求材料出发，逐步完成概念、逻辑和物理落地。</b></p>
+          <ul><li>需求分析：编写说明书、数据流图、建立数据字典。</li>
+<li>概要设计：ER 图；先局部、合并全局、全局优化；合并时消除冲突和冗余。</li>
+<li>逻辑设计：ER 图转换为关系模式；独立关系模式、合并模式，常涉及子表外键。</li>
+<li>物理设计：确定存储结构和存储方法。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-3">
+        <header><span>3</span><strong>函数依赖</strong></header>
+        <div class="body">
+          <p><b>函数依赖是范式判断的基础，核心是 X 能否唯一决定 Y。</b></p>
+          <ul><li>平凡函数依赖：X→Y，且 Y⊆X。</li>
+<li>非平凡函数依赖：X→Y，且 Y⊄X。</li>
+<li>完全函数依赖：X→Y，且 X 的任意真子集 X&#x27; 都不能推出 Y。</li>
+<li>部分函数依赖：X→Y，但 Y 不完全依赖于 X。</li>
+<li>传递函数依赖：X→Y，Y→Z，且 Y↛X，Z⊄Y。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-4">
+        <header><span>4</span><strong>范式与规范化</strong></header>
+        <div class="body">
+          <p><b>范式用于减少冗余，避免修改、插入、删除异常。</b></p>
+          <ul><li>1NF：所有属性原子态，不可再分。</li>
+<li>2NF：在 1NF 基础上，不存在非主属性对候选码的部分依赖。</li>
+<li>3NF：在 1NF 基础上，不存在非主属性对候选码的传递函数依赖。</li>
+<li>BCNF：在 1NF 基础上，不存在左侧为候选码的非平凡函数依赖。</li>
+<li>4NF：在 1NF 基础上，不存在多个多值依赖。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-5">
+        <header><span>5</span><strong>事务 ACID</strong></header>
+        <div class="body">
+          <p><b>事务是 DBMS 运行的基本单位，ACID 是事务正确性的核心。</b></p>
+          <ul><li>原子性 Atom：给定的一组操作作为整体完成。</li>
+<li>一致性 Consist：状态变化后结果符合既定业务和约束规则。</li>
+<li>隔离性 Isolate：多个事务之间相互隔离、不被干扰。</li>
+<li>持久性 Durability：改变永久保存，不会因故障丢失。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-6">
+        <header><span>6</span><strong>事务隔离级别</strong></header>
+        <div class="body">
+          <p><b>隔离级别越高，并发能力通常越低，但一致性更强。</b></p>
+          <ul><li>读未提交：可能脏读，读到其他线程未提交事务数据。</li>
+<li>读已提交：解决脏读，事务提交后才可读。</li>
+<li>可重复读：解决多次读取结果不一致。</li>
+<li>串行化：解决幻读，范围读像串行执行。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-7">
+        <header><span>7</span><strong>事务锁</strong></header>
+        <div class="body">
+          <p><b>锁用于控制并发访问，防止数据冲突。</b></p>
+          <ul><li>排它锁：单个持有者可读写。</li>
+<li>共享锁：多个持有者可共享读取。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-8">
+        <header><span>8</span><strong>备份与恢复</strong></header>
+        <div class="body">
+          <p><b>备份既可按实现方式分，也可按数据量分。</b></p>
+          <ul><li>物理备份：拷贝数据文件、日志文件等。</li>
+<li>逻辑备份：数据库导出工具、导出 SQL 脚本。</li>
+<li>完全备份、增量备份、差异备份按备份数据量区分。</li>
+<li>差异备份的数据量介于完全备份和增量备份之间。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-9">
+        <header><span>9</span><strong>数仓与分布式数据库</strong></header>
+        <div class="body">
+          <p><b>数据仓库偏分析，分布式数据库偏跨节点自治与一致。</b></p>
+          <ul><li>OLTP：联机事务处理，传统数据、事务、数据量小。</li>
+<li>OLAP：在线分析处理，数据量大、查询复杂、数据挖掘操作包括钻取、切片切块、旋转。</li>
+<li>分布式数据库：数据独立性、集中自治共享结合、适当冗余、全局一致性和可串行恢复。</li>
+<li>数据分片：水平、垂直、导出、混合分片。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-10">
+        <header><span>10</span><strong>性能优化与完整性约束</strong></header>
+        <div class="body">
+          <p><b>优化查询性能时要兼顾一致性约束和维护成本。</b></p>
+          <ul><li>反规范化：用冗余换取查询效率。</li>
+<li>索引优化：常查少更、数量不宜过多；优先使用最多索引；少数据量不建索引。</li>
+<li>实体完整性：主属性不能为空。</li>
+<li>参照完整性：外键表 FK 必须是主表某元组 PK 值或空值。</li>
+<li>触发器：数据库对象，事件发生时自动执行一个或多个 SQL。</li>
+<li>用户定义完整性：约束列的数据类型、取值范围、格式等。</li></ul>
+        </div>
+      </article>
+        </div>
+      </section>
+      <section class="section" id="table">
+        <div class="section-head">
+          <h2>考点对照表</h2>
+          <p>把细节点压成“概念 - 关键词 - 记忆点”。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>高频考点</th><th>关键词</th><th>判断方式</th></tr></thead>
+            <tbody><tr><td>三级模式</td><td>外部、概念、内部</td><td>用户视图 / 全局逻辑 / 物理存储</td></tr>
+<tr><td>数据库设计</td><td>需求、概要、逻辑、物理</td><td>DFD 与数据字典 → ER → 关系模式 → 存储</td></tr>
+<tr><td>函数依赖</td><td>平凡、非平凡、完全、部分、传递</td><td>看 Y 是否属于 X、是否依赖真子集、是否经由中间属性</td></tr>
+<tr><td>事务问题</td><td>脏读、不可重复读、幻读</td><td>读未提交 / 读已提交 / 可重复读 / 串行化逐级解决</td></tr>
+<tr><td>性能优化</td><td>反规范化、索引、完整性</td><td>读多写少适合索引，约束保证一致性</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      
+      <section class="section" id="extra-table-1">
+        <div class="section-head">
+          <h2>函数依赖速查</h2>
+          <p>范式题先判断依赖类型，再判断是否违反对应范式。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>依赖类型</th><th>形式</th><th>含义</th></tr></thead>
+            <tbody><tr><td>平凡依赖</td><td>X→Y，Y⊆X</td><td>右边属性本来就在左边属性集中</td></tr>
+<tr><td>非平凡依赖</td><td>X→Y，Y⊄X</td><td>右边属性不属于左边属性集</td></tr>
+<tr><td>完全依赖</td><td>X→Y，且任意 X&#x27;⊂X 都不能推出 Y</td><td>依赖整个候选码</td></tr>
+<tr><td>部分依赖</td><td>X→Y，但 Y 不完全依赖 X</td><td>依赖候选码的一部分</td></tr>
+<tr><td>传递依赖</td><td>X→Y，Y→Z，Y↛X，Z⊄Y</td><td>通过中间属性传递推出</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section" id="extra-table-2">
+        <div class="section-head">
+          <h2>范式速查</h2>
+          <p>范式层级越高，对依赖的限制越强。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>范式</th><th>要求</th><th>消除问题</th></tr></thead>
+            <tbody><tr><td>1NF</td><td>属性原子，不可再分</td><td>重复组和非原子属性</td></tr>
+<tr><td>2NF</td><td>1NF + 非主属性不部分依赖候选码</td><td>部分依赖</td></tr>
+<tr><td>3NF</td><td>1NF + 非主属性不传递依赖候选码</td><td>传递依赖</td></tr>
+<tr><td>BCNF</td><td>1NF + 决定因素必须是候选码</td><td>左侧非码的非平凡依赖</td></tr>
+<tr><td>4NF</td><td>1NF + 不存在多个多值依赖</td><td>多值依赖</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section" id="extra-table-3">
+        <div class="section-head">
+          <h2>事务隔离与并发问题</h2>
+          <p>实际考试常把隔离级别和脏读、不可重复读、幻读配对考。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>隔离级别</th><th>能解决</th><th>仍可能存在</th></tr></thead>
+            <tbody><tr><td>读未提交</td><td>几乎不解决读一致性问题</td><td>脏读、不可重复读、幻读</td></tr>
+<tr><td>读已提交</td><td>脏读</td><td>不可重复读、幻读</td></tr>
+<tr><td>可重复读</td><td>脏读、不可重复读</td><td>幻读</td></tr>
+<tr><td>串行化</td><td>脏读、不可重复读、幻读</td><td>并发性能最低</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section" id="extra-table-4">
+        <div class="section-head">
+          <h2>备份、数仓与分布式</h2>
+          <p>把运行维护类知识和数据库核心知识放在一张速查表里。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>主题</th><th>分类</th><th>要点</th></tr></thead>
+            <tbody><tr><td>备份方式</td><td>物理 / 逻辑</td><td>物理拷贝文件，逻辑导出 SQL 或脚本</td></tr>
+<tr><td>备份数据量</td><td>完全 / 增量 / 差异</td><td>差异备份介于完全和增量之间</td></tr>
+<tr><td>数仓技术</td><td>OLTP / OLAP</td><td>OLTP 事务小数据，OLAP 分析大数据</td></tr>
+<tr><td>分布式数据库</td><td>数据分片</td><td>水平、垂直、导出、混合分片</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <footer class="footer-note">
+        <span>来源：数据库 思维导图知识点抽取</span>
+        <a class="link-button" href="../index.html">返回全部页面</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

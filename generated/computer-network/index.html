@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>计算机网络知识点总结</title>
+  <style>
+    :root {
+      --paper: #fffaf0;
+      --paper-2: #fff3dc;
+      --ink: #1c1712;
+      --muted: #6e5b4b;
+      --line: rgba(53, 34, 18, 0.14);
+      --red: #ff6668;
+      --red-soft: #ffe0e1;
+      --orange: #ff9a56;
+      --orange-soft: #ffe9d9;
+      --green: #75caa7;
+      --green-soft: #def6ec;
+      --blue: #5dbde7;
+      --blue-soft: #dff4ff;
+      --purple: #d971df;
+      --purple-soft: #f8defa;
+      --yellow: #ffcf4d;
+      --yellow-soft: #fff4bf;
+      --shadow: 0 14px 34px rgba(94, 61, 25, 0.12);
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18px 18px, rgba(255, 207, 77, 0.18) 0 2px, transparent 3px),
+        linear-gradient(180deg, #fffdf7 0%, var(--paper) 38%, #fff7e8 100%);
+      background-size: 34px 34px, auto;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 48px; }
+    .poster {
+      background: rgba(255, 253, 247, 0.94);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      outline: 2px solid rgba(28, 23, 18, 0.1);
+      outline-offset: -8px;
+      overflow: hidden;
+    }
+    .hero {
+      padding: 30px 34px 24px;
+      background:
+        linear-gradient(90deg, rgba(255, 207, 77, 0.4), rgba(255, 154, 86, 0.22) 44%, rgba(117, 202, 167, 0.2)),
+        var(--paper-2);
+      border-bottom: 3px dashed rgba(28, 23, 18, 0.18);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      padding: 5px 10px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.72);
+      color: #8a431a;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    h1 { margin: 0; font-size: 48px; line-height: 1.05; font-weight: 900; text-wrap: balance; }
+    h1, .hero-note, .section-head p, .module, .stat, td, th { overflow-wrap: anywhere; }
+    h1 span { color: #ff7b33; text-shadow: 2px 2px 0 rgba(28, 23, 18, 0.14); }
+    .hero-note { max-width: 820px; margin: 14px 0 0; color: var(--muted); font-size: 17px; font-weight: 700; }
+    .quick-nav { display: flex; flex-wrap: wrap; gap: 9px; padding: 18px 34px 4px; background: #fffdf7; }
+    .quick-nav a, .link-button {
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(94, 61, 25, 0.08);
+      font-weight: 800;
+      color: #594334;
+    }
+    .section { padding: 26px 34px; border-top: 2px dashed rgba(28, 23, 18, 0.16); }
+    .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+    h2 { margin: 0; font-size: 27px; line-height: 1.2; font-weight: 900; text-wrap: balance; }
+    .section-head p { margin: 0; color: var(--muted); font-weight: 700; }
+    .scoreboard { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .stat { padding: 13px; border-radius: var(--radius); background: #fff; box-shadow: 0 5px 14px rgba(94, 61, 25, 0.08); }
+    .stat b { display: block; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+    .stat span { display: block; margin-top: 4px; color: var(--muted); font-weight: 800; }
+    .grid { display: grid; gap: 14px; }
+    .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .module { background: #fff; border-radius: var(--radius); box-shadow: 0 8px 20px rgba(94, 61, 25, 0.1); overflow: hidden; min-width: 0; }
+    .module header { display: flex; align-items: center; gap: 9px; min-height: 50px; padding: 10px 14px; font-weight: 900; font-size: 18px; }
+    .module .body { padding: 14px; }
+    .module p, .module ul { margin: 0; }
+    .module ul { padding-left: 1.1em; }
+    .module li + li { margin-top: 7px; }
+    .module:nth-child(6n+1) header { background: var(--red); }
+    .module:nth-child(6n+2) header { background: var(--orange); }
+    .module:nth-child(6n+3) header { background: var(--green); }
+    .module:nth-child(6n+4) header { background: var(--yellow); }
+    .module:nth-child(6n+5) header { background: var(--purple); }
+    .module:nth-child(6n+6) header { background: var(--blue); }
+    .module:nth-child(6n+1) { background: var(--red-soft); }
+    .module:nth-child(6n+2) { background: var(--orange-soft); }
+    .module:nth-child(6n+3) { background: var(--green-soft); }
+    .module:nth-child(6n+4) { background: var(--yellow-soft); }
+    .module:nth-child(6n+5) { background: var(--purple-soft); }
+    .module:nth-child(6n+6) { background: var(--blue-soft); }
+    .table-wrap { overflow-x: auto; border-radius: var(--radius); box-shadow: 0 8px 20px rgba(94, 61, 25, 0.1); background: #fff; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; background: #fff; }
+    th, td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th { background: #fff0cf; font-size: 15px; font-weight: 900; }
+    td { color: #3c3028; font-weight: 650; }
+    tr:last-child td { border-bottom: 0; }
+    .footer-note { display: flex; justify-content: space-between; gap: 18px; padding: 18px 34px 26px; border-top: 2px dashed rgba(28, 23, 18, 0.16); color: var(--muted); font-weight: 800; }
+    @media (max-width: 900px) {
+      .scoreboard, .cols-3 { grid-template-columns: 1fr; }
+      h1 { font-size: 34px; }
+      .hero, .section, .quick-nav, .footer-note { padding-left: 22px; padding-right: 22px; }
+    }
+    @media (max-width: 520px) {
+      body { overflow-x: hidden; }
+      .page { width: 100%; margin: 0; padding: 10px 8px 42px; }
+      .poster, .hero, .section, .quick-nav, .footer-note { max-width: 100%; }
+      .poster { outline-offset: -5px; }
+      .hero, .section, .quick-nav, .footer-note { padding-left: 14px; padding-right: 14px; }
+      h1 { font-size: 30px; line-height: 1.12; }
+      h1 span { display: block; }
+      .hero-note, .section-head p, .module li, .module p, .stat span, td, th, .quick-nav a, .link-button { word-break: break-all; overflow-wrap: anywhere; }
+      .quick-nav { gap: 8px; }
+      .quick-nav a, .link-button { max-width: 100%; min-height: 38px; padding: 6px 10px; white-space: normal; flex: 0 1 auto; }
+      .table-wrap { max-width: 100%; }
+      table { min-width: 640px; }
+      .footer-note { display: block; }
+      .footer-note .link-button { margin-top: 10px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .page { width: 100%; padding: 0; }
+      .poster, .module, .stat, .table-wrap { box-shadow: none; }
+      .quick-nav { display: none; }
+    }
+    </style>
+</head>
+<body>
+  <main class="page">
+    <article class="poster">
+      <section class="hero">
+        <p class="eyebrow">软考知识导图 · HTML 总结</p>
+        <h1>计算机网络 <span>知识点总结</span></h1>
+        <p class="hero-note">按网络地址、局域网、数据通信和协议分层完整展开，保留导图中的公式、端口、地址分类和结构差异。</p>
+      </section>
+      <nav class="quick-nav" aria-label="页面导航">
+        <a href="../index.html">全部页面</a>
+        <a href="#section-1">网络工程</a>
+<a href="#section-2">IPv6</a>
+<a href="#section-3">IPv4 分类地址</a>
+<a href="#section-4">CIDR 与地址类型</a>
+<a href="#section-5">局域网结构</a>
+<a href="#section-6">数据通信</a>
+<a href="#section-7">编码与差错控制</a>
+<a href="#section-8">协议分层</a>
+<a href="#section-9">应用层协议端口</a>
+        <a href="#table">对照表</a>
+        <a href="#extra-table-1">IPv4 分类速查</a>
+<a href="#extra-table-2">数据通信公式</a>
+<a href="#extra-table-3">协议与端口速查</a>
+<a href="#extra-table-4">局域网结构对照</a>
+      </nav>
+      <section class="section">
+        <div class="section-head">
+          <h2>一眼看全局</h2>
+          <p>从思维导图抽取出的核心结构，不再依赖原始 PNG。</p>
+        </div>
+        <div class="scoreboard"><div class="stat"><b>5</b><span>核心专题</span></div>
+<div class="stat"><b>5</b><span>IPv4 类别</span></div>
+<div class="stat"><b>9</b><span>常见端口</span></div>
+<div class="stat"><b>3</b><span>通信公式/编码</span></div></div>
+      </section>
+      <section class="section">
+        <div class="section-head">
+          <h2>核心概念卡片</h2>
+          <p>按导图主分支整理成可扫描的复习块。</p>
+        </div>
+        <div class="grid cols-3">
+          
+      <article class="module" id="section-1">
+        <header><span>1</span><strong>网络工程</strong></header>
+        <div class="body">
+          <p><b>网络工程包含网络规划、网络设计和网络实施。</b></p>
+          <ul><li>从需求分析开始，完成网络规划。</li>
+<li>基于地址、拓扑、协议和设备进行网络设计。</li>
+<li>最终进入设备配置、部署和实施。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-2">
+        <header><span>2</span><strong>IPv6</strong></header>
+        <div class="body">
+          <p><b>IPv6 解决 IPv4 地址不足，并强化安全与路由效率。</b></p>
+          <ul><li>128 位，16 进制冒号表示。</li>
+<li>地址足够，不依赖 NAT 转换。</li>
+<li>强制 IPsec 安全。</li>
+<li>路由表精简，固定 40 报头。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-3">
+        <header><span>3</span><strong>IPv4 分类地址</strong></header>
+        <div class="body">
+          <p><b>IPv4 分类题重点是网络号、主机号和地址范围。</b></p>
+          <ul><li>A 类：网络号 8 位，范围 0-127；主机 24 位，大型网络。</li>
+<li>B 类：范围 128-191；16 位网络号，中等网络规模。</li>
+<li>C 类：范围 192-223；24 位网络号，8 位主机号，小型网络。</li>
+<li>D 类：224-239，组播地址。</li>
+<li>E 类：240-255，保留地址。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-4">
+        <header><span>4</span><strong>CIDR 与地址类型</strong></header>
+        <div class="body">
+          <p><b>无分类域间路由用前缀表示网络位长度。</b></p>
+          <ul><li>CIDR：如 128.2.3.4/20，表示 20 位主机位。</li>
+<li>网络地址：主机位全 0。</li>
+<li>主机地址：主机号 1-254。</li>
+<li>广播地址：主机位全 1，常见主机号 255。</li>
+<li>回环地址：127.0.0.1。</li>
+<li>子网掩码：从主机位前 X 位划分为掩码，用于判断是否属于同一子网。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-5">
+        <header><span>5</span><strong>局域网结构</strong></header>
+        <div class="body">
+          <p><b>局域网覆盖范围小、传输速率高、误码率低。</b></p>
+          <ul><li>星形：单个网络交换设备为中心。</li>
+<li>总线：共享通信线路。</li>
+<li>环形：单个仅与相邻两个相连。</li>
+<li>网状：无中心，任意相连。</li>
+<li>以太网：载波监听算法，冲突检测为边发边听。</li>
+<li>WLAN：WiFi4 到 WiFi7 速率约 0.6/6/9/46Gbps；标准 n/ac/ax/be；频段 2.4-5、2.4-5-6。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-6">
+        <header><span>6</span><strong>数据通信</strong></header>
+        <div class="body">
+          <p><b>数据通信题常考通信方向、码元、带宽和信道容量。</b></p>
+          <ul><li>通信方向：单工、半双工、全双工。</li>
+<li>码元：跟随进制；8 进制码元有 8 种状态，单个码元可携带 3 个比特。</li>
+<li>带宽为 W 的通道，最高传输速率为 2W 码元/秒。</li>
+<li>奈氏准则：极限数据传输率 = 2W × log2V b/s。</li>
+<li>香农公式：C = W × log2(1 + S/N) b/s；S 为信号平均功率，N 为噪声平均功率。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-7">
+        <header><span>7</span><strong>编码与差错控制</strong></header>
+        <div class="body">
+          <p><b>编码把模拟或数字数据转换为适合信道传输的信号。</b></p>
+          <ul><li>模拟数据编码：调幅、调频、调相。</li>
+<li>数字数据编码：不归零、曼彻斯特、差分曼彻斯特、多电平编码、4B/5B 编码。</li>
+<li>差错控制：CRC 校验码。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-8">
+        <header><span>8</span><strong>协议分层</strong></header>
+        <div class="body">
+          <p><b>OSI/RM 与 TCP/IP 是协议定位的两套参照。</b></p>
+          <ul><li>OSI/RM：应用、表示、会话、传输、网络、数据链路、物理。</li>
+<li>TCP/IP：应用、传输、网络、网络接口。</li>
+<li>传输层：TCP、UDP。</li>
+<li>网络层：IP、ARP/RARP、ICMP、IGMP；典型设备为路由器、三层交换机。</li></ul>
+        </div>
+      </article>
+      <article class="module" id="section-9">
+        <header><span>9</span><strong>应用层协议端口</strong></header>
+        <div class="body">
+          <p><b>端口号是网络题高频记忆点。</b></p>
+          <ul><li>FTP：20、21。</li>
+<li>Telnet：23。</li>
+<li>HTTP：80。</li>
+<li>SMTP：25；POP3：110。</li>
+<li>DHCP：67、68。</li>
+<li>SNMP：161、162。</li>
+<li>TFTP：69。</li>
+<li>DNS：53。</li></ul>
+        </div>
+      </article>
+        </div>
+      </section>
+      <section class="section" id="table">
+        <div class="section-head">
+          <h2>考点对照表</h2>
+          <p>把细节点压成“概念 - 关键词 - 记忆点”。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>高频考点</th><th>关键词</th><th>判断方式</th></tr></thead>
+            <tbody><tr><td>IPv4 分类</td><td>A/B/C/D/E</td><td>看首段范围：0-127、128-191、192-223、224-239、240-255</td></tr>
+<tr><td>特殊地址</td><td>网络、主机、广播、回环</td><td>主机位全 0/全 1、127.0.0.1</td></tr>
+<tr><td>CIDR</td><td>/n 前缀</td><td>判断网络位、主机位、是否同一子网</td></tr>
+<tr><td>数据通信公式</td><td>奈氏、香农</td><td>无噪声用奈氏，有噪声用香农</td></tr>
+<tr><td>协议端口</td><td>HTTP 80、DNS 53、FTP 20/21</td><td>应用层端口直接记</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      
+      <section class="section" id="extra-table-1">
+        <div class="section-head">
+          <h2>IPv4 分类速查</h2>
+          <p>分类题通常先看首段，再判断网络号和用途。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>类别</th><th>范围 / 位数</th><th>用途</th></tr></thead>
+            <tbody><tr><td>A 类</td><td>0-127；网络号 8 位，主机 24 位</td><td>大型网络</td></tr>
+<tr><td>B 类</td><td>128-191；网络号 16 位</td><td>中等规模网络</td></tr>
+<tr><td>C 类</td><td>192-223；网络号 24 位，主机 8 位</td><td>小型网络</td></tr>
+<tr><td>D 类</td><td>224-239</td><td>组播地址</td></tr>
+<tr><td>E 类</td><td>240-255</td><td>保留地址</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section" id="extra-table-2">
+        <div class="section-head">
+          <h2>数据通信公式</h2>
+          <p>区分码元速率、无噪声信道和有噪声信道。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>公式</th><th>含义</th><th>适用</th></tr></thead>
+            <tbody><tr><td>最高码元速率 = 2W</td><td>带宽为 W 的理想低通信道</td><td>码元/秒</td></tr>
+<tr><td>奈氏准则 = 2W × log2V</td><td>V 为码元离散状态数</td><td>无噪声极限数据率</td></tr>
+<tr><td>香农公式 = W × log2(1 + S/N)</td><td>S 为信号平均功率，N 为噪声平均功率</td><td>有噪声信道容量</td></tr>
+<tr><td>8 进制码元携带 3bit</td><td>log2(8)=3</td><td>码元与比特换算</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section" id="extra-table-3">
+        <div class="section-head">
+          <h2>协议与端口速查</h2>
+          <p>端口号通常按 TCP/UDP 或应用协议配对记忆。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>协议</th><th>端口</th><th>常见传输层</th></tr></thead>
+            <tbody><tr><td>FTP</td><td>20、21</td><td>TCP</td></tr>
+<tr><td>Telnet</td><td>23</td><td>TCP</td></tr>
+<tr><td>HTTP</td><td>80</td><td>TCP</td></tr>
+<tr><td>SMTP / POP3</td><td>25 / 110</td><td>TCP</td></tr>
+<tr><td>DHCP</td><td>67、68</td><td>UDP</td></tr>
+<tr><td>SNMP</td><td>161、162</td><td>UDP</td></tr>
+<tr><td>TFTP</td><td>69</td><td>UDP</td></tr>
+<tr><td>DNS</td><td>53</td><td>UDP 为主，TCP 也可用</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section" id="extra-table-4">
+        <div class="section-head">
+          <h2>局域网结构对照</h2>
+          <p>拓扑结构题常考中心节点、共享链路和相邻关系。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>结构</th><th>特点</th><th>记忆点</th></tr></thead>
+            <tbody><tr><td>星形</td><td>交换设备为中心</td><td>中心节点重要</td></tr>
+<tr><td>总线</td><td>共享通信线路</td><td>冲突与监听</td></tr>
+<tr><td>环形</td><td>仅与相邻两个节点连接</td><td>沿环传递</td></tr>
+<tr><td>网状</td><td>无中心，任意相连</td><td>冗余连接多</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <footer class="footer-note">
+        <span>来源：计算机网络 思维导图知识点抽取</span>
+        <a class="link-button" href="../index.html">返回全部页面</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
